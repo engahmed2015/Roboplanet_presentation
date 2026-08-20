@@ -22,7 +22,7 @@
             --text-muted: #A5A2C2;
             --border-color: rgba(255, 159, 28, 0.2);
             --sidebar-width: 210px;
-            --subsidebar-width: 190px;
+            --subsidebar-width: 180px;
         }
 
         * {
@@ -156,7 +156,7 @@
         }
 
         body.presentation-mode .sub-sidebar {
-            width: 160px;
+            width: 145px;
             background-color: rgba(26, 19, 59, 0.88);
         }
 
@@ -210,45 +210,29 @@
             font-weight: 800;
         }
 
-        /* Grouped Sidebar Cluster */
-        .session-group-cluster {
-            border: 1.5px dashed rgba(255, 159, 28, 0.55);
-            background: rgba(255, 159, 28, 0.04);
-            border-radius: 8px;
-            margin: 4px 6px;
-            padding: 3px 0;
-            transition: border-color 0.2s;
-        }
-
-        .session-group-cluster.active-cluster {
-            border-color: var(--accent-orange);
-            background: rgba(255, 159, 28, 0.09);
-            box-shadow: 0 0 10px rgba(255, 159, 28, 0.2);
-        }
-
         .sub-nav-btn {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 10px;
+            padding: 9px 12px;
             color: var(--text-muted);
             background: transparent;
             border: none;
-            width: calc(100% - 10px);
+            width: calc(100% - 12px);
             text-align: left;
             cursor: pointer;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 600;
             transition: all 0.2s;
             border-radius: 6px;
-            margin: 2px 5px;
+            margin: 2px 6px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         body.presentation-mode .sub-nav-btn {
-            padding: 6px 8px;
+            padding: 7px 8px;
             font-size: 0.76rem;
         }
 
@@ -278,9 +262,8 @@
             flex: 1;
             background: radial-gradient(circle at 80% 20%, rgba(94,43,142,0.2) 0%, rgba(15,12,32,0.6) 70%);
             overflow-y: auto;
-            padding: 20px 30px;
+            padding: 22px 35px;
             position: relative;
-            scroll-behavior: smooth;
             transition: all 0.3s ease;
         }
 
@@ -291,7 +274,7 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 159, 28, 0.25);
             border-radius: 16px;
-            padding: 22px 28px;
+            padding: 24px 30px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.6);
             backdrop-filter: blur(10px);
             animation: fadeIn 0.35s ease-in-out;
@@ -301,7 +284,7 @@
         body.presentation-mode .presentation-card {
             background: var(--bg-card-pres);
             border-color: rgba(255, 159, 28, 0.35);
-            padding: 22px 30px;
+            padding: 26px 36px;
         }
 
         @keyframes fadeIn {
@@ -314,8 +297,8 @@
             align-items: center;
             justify-content: space-between;
             border-bottom: 1.5px solid rgba(255, 159, 28, 0.25);
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .pres-key-tag {
@@ -339,76 +322,100 @@
             margin-top: 6px;
         }
 
-        body.presentation-mode .edit-dashboard-btn,
-        body.presentation-mode .section-label,
+        body.presentation-mode .edit-dashboard-btn {
+            display: none !important;
+        }
+
+        /* Hide sub-headings and section labels in Presentation Mode */
+        body.presentation-mode .section-label {
+            display: none !important;
+        }
+
         body.presentation-mode .pres-description-box h3,
         body.presentation-mode .pres-description-box h4 {
             display: none !important;
         }
 
-        /* Description Box */
+        /* Description Box: Compact, Short & Small Font */
         .pres-description-box {
             font-size: 0.88rem;
             line-height: 1.6;
             color: #D6D3E6;
-            margin-bottom: 14px;
+            margin-bottom: 18px;
             background: rgba(255, 255, 255, 0.02);
-            padding: 10px 16px;
+            padding: 12px 18px;
             border-radius: 10px;
             border-left: 3.5px solid var(--accent-orange);
         }
 
+        .pres-description-box h3, .pres-description-box h4 {
+            color: var(--accent-orange);
+            margin: 0 0 6px 0;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
         .pres-description-box p {
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             color: #E6E4F0;
         }
 
         .pres-description-box ul, .pres-description-box ol {
             padding-left: 20px;
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .pres-description-box li {
-            margin-bottom: 3px;
+            margin-bottom: 4px;
             font-size: 0.85rem;
         }
 
-        /* Horizontal Media Carousel */
-        .media-carousel-container {
-            position: relative;
-            width: 100%;
+        /* Media Showcase: Much LARGER, Dominant & High Resolution */
+        .media-showcase {
+            margin-top: 18px;
+        }
+
+        .section-label {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 22px;
+            margin-bottom: 18px;
+        }
+
+        .media-item {
             background: #110D27;
             border-radius: 14px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.15);
             box-shadow: 0 6px 25px rgba(0,0,0,0.5);
-            margin-top: 14px;
+            transition: transform 0.3s, border-color 0.3s;
         }
 
-        .media-carousel-track {
-            display: flex;
-            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        .media-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-orange);
+        }
+
+        /* Extra Large Image / Video Display */
+        .media-item img {
             width: 100%;
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #0B081C;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            height: 440px;
+            height: 480px;
             object-fit: contain;
             display: block;
             background: #0B081C;
         }
 
-        .carousel-slide video {
+        .media-item video {
             width: 100%;
             height: 440px;
             object-fit: contain;
@@ -416,95 +423,34 @@
             background: #000;
         }
 
-        .carousel-nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 46px;
-            height: 46px;
-            background: rgba(30, 23, 66, 0.85);
-            border: 1.5px solid var(--accent-orange);
-            color: var(--accent-orange);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            z-index: 10;
-            backdrop-filter: blur(4px);
+        .media-grid:has(.media-item:only-child) .media-item img,
+        .media-grid:has(.media-item:only-child) .media-item video {
+            height: 520px;
+            object-fit: contain;
         }
 
-        .carousel-nav-btn:hover {
-            background: var(--accent-orange);
-            color: #120924;
-            transform: translateY(-50%) scale(1.1);
-            box-shadow: 0 0 15px rgba(255,159,28,0.5);
-        }
-
-        .carousel-nav-btn.prev {
-            left: 14px;
-        }
-
-        .carousel-nav-btn.next {
-            right: 14px;
-        }
-
-        .carousel-dots {
-            position: absolute;
-            bottom: 42px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            z-index: 10;
-            background: rgba(0,0,0,0.4);
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-
-        .carousel-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.4);
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-
-        .carousel-dot.active {
-            background: var(--accent-orange);
-            transform: scale(1.3);
-            width: 18px;
-            border-radius: 8px;
-        }
-
-        .carousel-caption-bar {
-            width: 100%;
-            padding: 9px 16px;
-            font-size: 0.84rem;
+        .media-caption {
+            padding: 9px 14px;
+            font-size: 0.82rem;
             color: var(--text-muted);
             text-align: center;
             background: #161130;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
+        /* Hyperlink buttons */
         .links-container {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .project-link-btn {
             background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-dark) 100%);
             color: #FFF;
             text-decoration: none;
-            padding: 9px 18px;
+            padding: 10px 20px;
             border-radius: 8px;
             font-weight: 700;
             display: inline-flex;
@@ -599,6 +545,45 @@
             color: var(--accent-orange);
             border-color: var(--accent-orange);
             font-weight: 700;
+        }
+
+        .ai-assist-box {
+            background: linear-gradient(135deg, rgba(94, 43, 142, 0.3) 0%, rgba(255, 159, 28, 0.1) 100%);
+            border: 1px dashed var(--accent-orange);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn-ai-magic {
+            background: linear-gradient(90deg, #9C27B0, #E040FB);
+            color: #FFF;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 15px rgba(224, 64, 251, 0.3);
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 0.88rem;
+        }
+
+        .btn-ai-magic:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(224, 64, 251, 0.5);
+        }
+
+        .btn-ai-magic:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .btn-save {
@@ -730,7 +715,7 @@
             .stage-viewport {
                 padding: 12px !important;
             }
-            .carousel-slide img, .carousel-slide video {
+            .media-item img, .media-item video {
                 height: 280px !important;
             }
             .category-manager-grid {
@@ -744,6 +729,7 @@
     <!-- Top Navbar -->
     <header class="navbar">
         <a href="#" class="brand-logo">
+            <!-- Roboplanet Logo -->
             <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="100" cy="18" r="8" fill="#5E2B8E" />
                 <path d="M96,18 L104,18 L104,38 L96,38 Z" fill="#5E2B8E" />
@@ -771,9 +757,6 @@
             </button>
             <button class="btn-tab-toggle" id="btnModeDash" onclick="switchMode('dashboard')">
                 <i class="fa-solid fa-sliders"></i> Dashboard
-            </button>
-            <button class="btn-tab-toggle" id="btnFullScreen" onclick="toggleFullScreen()" title="Toggle Fullscreen (F)">
-                <i class="fa-solid fa-expand" id="fullScreenIcon"></i> Full Screen
             </button>
             <button class="btn-tab-toggle" onclick="exportData()" title="Export JSON backup file">
                 <i class="fa-solid fa-download"></i> Export Data
@@ -812,12 +795,13 @@
                 <div class="card-custom">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">
                         <h2 style="color:var(--accent-orange); font-size:1.25rem;">
-                            <i class="fa-solid fa-pen-to-square"></i> Content Manager
+                            <i class="fa-solid fa-pen-to-square"></i> Content Manager & AI Studio
                         </h2>
                         <span id="dashActiveTargetDisplay" class="pres-key-tag">Active Key: roboplanet.about</span>
                     </div>
 
                     <form id="contentForm" onsubmit="saveContentItem(event)">
+                        <!-- Multi-session selection checkbox list -->
                         <div class="form-group">
                             <label class="form-label">
                                 <i class="fa-solid fa-network-wired" style="color:var(--accent-orange);"></i> Map Content to Multiple Sessions/Sections:
@@ -825,16 +809,36 @@
                             <div class="target-keys-badges" id="targetKeysSelector"></div>
                         </div>
 
+                        <!-- Title -->
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-heading" style="color:var(--accent-orange);"></i> Session / Topic Title:</label>
                             <input type="text" id="inputTitle" class="form-control" placeholder="e.g. Smart Autonomous Robotics Project" required>
                         </div>
 
+                        <!-- Description & Gemini AI Enhancer -->
                         <div class="form-group">
                             <label class="form-label"><i class="fa-solid fa-align-left" style="color:var(--accent-orange);"></i> Short Summary & Bullet Points (HTML Supported):</label>
-                            <textarea id="inputDescription" class="form-control" rows="5" placeholder="Write or paste details..."></textarea>
+                            <textarea id="inputDescription" class="form-control" rows="5" placeholder="Write or paste details, then click AI to summarize in 2 concise lines..."></textarea>
+                            
+                            <div class="ai-assist-box" style="flex-direction:column; align-items:stretch; gap:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                                    <div>
+                                        <div style="font-weight:700; color:#FFF; font-size:0.9rem;"><i class="fa-solid fa-wand-magic-sparkles" style="color:#E040FB;"></i> Gemini AI 2-Line Summarizer</div>
+                                        <div style="font-size:0.8rem; color:var(--text-muted);">Condenses your input into strictly 2 concise lines in English + 2 bullet points.</div>
+                                    </div>
+                                    <button type="button" class="btn-ai-magic" id="btnAiMagic" onclick="enhanceWithGemini()">
+                                        <i class="fa-solid fa-robot"></i> Summarize in 2 Lines (AI)
+                                    </button>
+                                </div>
+                                <div style="display:flex; gap:8px; align-items:center; background:rgba(0,0,0,0.25); padding:6px 10px; border-radius:6px;">
+                                    <span style="font-size:0.75rem; color:var(--accent-orange); white-space:nowrap;"><i class="fa-solid fa-key"></i> Gemini API Key:</span>
+                                    <input type="password" id="inputApiKey" class="form-control" style="padding:4px 8px; font-size:0.8rem; height:28px;" placeholder="Paste your AI Studio API Key here...">
+                                    <button type="button" class="btn-secondary" style="padding:3px 10px; font-size:0.75rem; height:28px;" onclick="saveCustomApiKey()">Save Key</button>
+                                </div>
+                            </div>
                         </div>
 
+                        <!-- Media Attachments -->
                         <div class="form-group">
                             <label class="form-label">
                                 <i class="fa-solid fa-photo-film" style="color:var(--accent-orange);"></i> Large Showcase Media (Image/Video files in same root directory):
@@ -845,6 +849,7 @@
                             </button>
                         </div>
 
+                        <!-- Hyperlinks -->
                         <div class="form-group">
                             <label class="form-label">
                                 <i class="fa-solid fa-link" style="color:var(--accent-orange);"></i> Interactive Project Links:
@@ -901,6 +906,17 @@
     </div>
 
     <script>
+        let GEMINI_API_KEY = localStorage.getItem('gemini_api_key') || "";
+
+        function saveCustomApiKey() {
+            const key = document.getElementById('inputApiKey').value.trim();
+            if (key) {
+                GEMINI_API_KEY = key;
+                localStorage.setItem('gemini_api_key', key);
+                showToast("API Key saved successfully!");
+            }
+        }
+
         const defaultHierarchy = {
             categories: [
                 {
@@ -1007,218 +1023,39 @@
         let currentCatId = "roboplanet";
         let currentSubId = "about";
         let currentMode = "presentation";
-        let currentCarouselIndex = 0;
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             renderPrimarySidebar();
             selectCategory(currentCatId, currentSubId);
             applyModeStyles();
-            setupKeyboardNavigation();
-            setupFullscreenListener();
+
+            // Auto-load JSON data file from GitHub repository
+            await autoLoadJsonData();
         });
 
-        /* --- Helper: Get Content Hash for Exact Equivalence Check --- */
-        function getContentHash(key) {
-            const item = appData.content[key];
-            if (!item) return null;
-            return JSON.stringify({
-                title: (item.title || '').trim(),
-                description: (item.description || '').trim(),
-                media: item.media || [],
-                links: item.links || []
-            });
-        }
+        async function autoLoadJsonData() {
+            const possibleFiles = [
+                'roboplanet_presentation_data (5).json',
+                'roboplanet_presentation_data.json'
+            ];
 
-        /* --- Helper: Cluster Consecutive Sessions With Identical Content --- */
-        function getGroupedSessions(subItems, catId) {
-            const groups = [];
-            let currentGroup = [];
-
-            subItems.forEach((sub, idx) => {
-                const key = `${catId}.${sub.id}`;
-                const hash = getContentHash(key);
-
-                if (currentGroup.length === 0) {
-                    currentGroup.push({ ...sub, key, hash });
-                } else {
-                    const prev = currentGroup[currentGroup.length - 1];
-                    if (hash && prev.hash && hash === prev.hash) {
-                        currentGroup.push({ ...sub, key, hash });
-                    } else {
-                        groups.push([...currentGroup]);
-                        currentGroup = [{ ...sub, key, hash }];
+            for (const file of possibleFiles) {
+                try {
+                    const res = await fetch(encodeURI(file) + '?t=' + new Date().getTime());
+                    if (res.ok) {
+                        const imported = await res.json();
+                        if (imported && imported.hierarchy && imported.content) {
+                            appData = imported;
+                            persistData();
+                            renderPrimarySidebar();
+                            selectCategory(appData.hierarchy.categories[0].id);
+                            console.log('Successfully auto-loaded data from:', file);
+                            break;
+                        }
                     }
+                } catch (e) {
+                    // Ignore and try next file
                 }
-            });
-
-            if (currentGroup.length > 0) {
-                groups.push(currentGroup);
-            }
-            return groups;
-        }
-
-        /* --- Fullscreen Feature --- */
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(err => {
-                    showToast(`Error entering fullscreen: ${err.message}`);
-                });
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
-            }
-        }
-
-        function setupFullscreenListener() {
-            document.addEventListener('fullscreenchange', () => {
-                const icon = document.getElementById('fullScreenIcon');
-                if (document.fullscreenElement) {
-                    icon.classList.remove('fa-expand');
-                    icon.classList.add('fa-compress');
-                } else {
-                    icon.classList.remove('fa-compress');
-                    icon.classList.add('fa-expand');
-                }
-            });
-        }
-
-        /* --- Keyboard Navigation System with Smart Cluster Jumping --- */
-        function setupKeyboardNavigation() {
-            window.addEventListener('keydown', (e) => {
-                if (currentMode !== 'presentation') return;
-                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-                if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
-
-                if (e.key === 'f' || e.key === 'F') {
-                    e.preventDefault();
-                    toggleFullScreen();
-                    return;
-                }
-
-                if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    moveCarouselSlide(1);
-                    return;
-                } else if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    moveCarouselSlide(-1);
-                    return;
-                }
-
-                const viewport = document.getElementById('viewportArea');
-                if (!viewport) return;
-
-                const scrollStep = Math.max(viewport.clientHeight * 0.75, 300);
-                const maxScroll = viewport.scrollHeight - viewport.clientHeight;
-                const isAtBottom = (viewport.scrollTop + viewport.clientHeight) >= (viewport.scrollHeight - 20);
-                const isAtTop = viewport.scrollTop <= 20;
-
-                if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
-                    e.preventDefault();
-                    if (isAtBottom || maxScroll <= 5) {
-                        navigateNextSmart();
-                    } else {
-                        viewport.scrollBy({ top: scrollStep, behavior: 'smooth' });
-                    }
-                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-                    e.preventDefault();
-                    if (isAtTop || maxScroll <= 5) {
-                        navigatePrevSmart();
-                    } else {
-                        viewport.scrollBy({ top: -scrollStep, behavior: 'smooth' });
-                    }
-                }
-            });
-        }
-
-        /* --- Smart Next Navigation (Jumps identical clusters) --- */
-        function navigateNextSmart() {
-            const catIndex = appData.hierarchy.categories.findIndex(c => c.id === currentCatId);
-            if (catIndex === -1) return;
-
-            const category = appData.hierarchy.categories[catIndex];
-            const groups = getGroupedSessions(category.subItems, currentCatId);
-
-            const groupIdx = groups.findIndex(g => g.some(item => item.id === currentSubId));
-
-            if (groupIdx !== -1 && groupIdx < groups.length - 1) {
-                const nextGroup = groups[groupIdx + 1];
-                selectSubCategory(nextGroup[0].id);
-                showToast(nextGroup.length > 1 ? `Group: ${nextGroup[0].title} - ${nextGroup[nextGroup.length - 1].title}` : `Session: ${nextGroup[0].title}`);
-            } else if (catIndex < appData.hierarchy.categories.length - 1) {
-                const nextCat = appData.hierarchy.categories[catIndex + 1];
-                if (nextCat.subItems && nextCat.subItems.length > 0) {
-                    selectCategory(nextCat.id, nextCat.subItems[0].id);
-                    showToast(`Level: ${nextCat.title}`);
-                }
-            }
-        }
-
-        /* --- Smart Prev Navigation (Jumps identical clusters) --- */
-        function navigatePrevSmart() {
-            const catIndex = appData.hierarchy.categories.findIndex(c => c.id === currentCatId);
-            if (catIndex === -1) return;
-
-            const category = appData.hierarchy.categories[catIndex];
-            const groups = getGroupedSessions(category.subItems, currentCatId);
-
-            const groupIdx = groups.findIndex(g => g.some(item => item.id === currentSubId));
-
-            if (groupIdx > 0) {
-                const prevGroup = groups[groupIdx - 1];
-                selectSubCategory(prevGroup[0].id);
-                showToast(prevGroup.length > 1 ? `Group: ${prevGroup[0].title} - ${prevGroup[prevGroup.length - 1].title}` : `Session: ${prevGroup[0].title}`);
-            } else if (catIndex > 0) {
-                const prevCat = appData.hierarchy.categories[catIndex - 1];
-                if (prevCat.subItems && prevCat.subItems.length > 0) {
-                    const prevGroups = getGroupedSessions(prevCat.subItems, prevCat.id);
-                    const lastGroup = prevGroups[prevGroups.length - 1];
-                    selectCategory(prevCat.id, lastGroup[0].id);
-                    showToast(`Level: ${prevCat.title}`);
-                }
-            }
-        }
-
-        /* --- Carousel Slides Handler --- */
-        function moveCarouselSlide(direction) {
-            const currentKey = `${currentCatId}.${currentSubId}`;
-            const item = appData.content[currentKey];
-            if (!item || !item.media || item.media.length <= 1) return;
-
-            currentCarouselIndex += direction;
-            if (currentCarouselIndex >= item.media.length) {
-                currentCarouselIndex = 0;
-            } else if (currentCarouselIndex < 0) {
-                currentCarouselIndex = item.media.length - 1;
-            }
-
-            updateCarouselView();
-        }
-
-        function setCarouselSlide(index) {
-            currentCarouselIndex = index;
-            updateCarouselView();
-        }
-
-        function updateCarouselView() {
-            const track = document.getElementById('carouselTrack');
-            if (track) {
-                track.style.transform = `translateX(-${currentCarouselIndex * 100}%)`;
-            }
-
-            document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === currentCarouselIndex);
-            });
-
-            const currentKey = `${currentCatId}.${currentSubId}`;
-            const item = appData.content[currentKey];
-            if (item && item.media && item.media[currentCarouselIndex]) {
-                const activeMedia = item.media[currentCarouselIndex];
-                const captionEl = document.getElementById('carouselCaption');
-                const counterEl = document.getElementById('carouselCounter');
-                if (captionEl) captionEl.innerHTML = `<i class="${activeMedia.type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-image'}"></i> ${activeMedia.title || activeMedia.src}`;
-                if (counterEl) counterEl.innerText = `${currentCarouselIndex + 1} / ${item.media.length}`;
             }
         }
 
@@ -1246,6 +1083,7 @@
 
         function renderPrimarySidebar() {
             const container = document.getElementById('primaryMenuContainer');
+            if (!container) return;
             container.innerHTML = '';
 
             appData.hierarchy.categories.forEach(cat => {
@@ -1270,8 +1108,13 @@
             renderPrimarySidebar();
 
             const subContainer = document.getElementById('subMenuContainer');
+            if (!subContainer) return;
             subContainer.innerHTML = '';
-            document.getElementById('subSidebarTitle').innerHTML = `<span><i class="fa-solid fa-bars-staggered"></i> ${category.title}</span>`;
+            
+            const subTitle = document.getElementById('subSidebarTitle');
+            if (subTitle) {
+                subTitle.innerHTML = `<span><i class="fa-solid fa-bars-staggered"></i> ${category.title}</span>`;
+            }
 
             if (category.subItems && category.subItems.length > 0) {
                 if (specificSubId && category.subItems.some(s => s.id === specificSubId)) {
@@ -1280,33 +1123,19 @@
                     currentSubId = category.subItems[0].id;
                 }
 
-                const sessionGroups = getGroupedSessions(category.subItems, currentCatId);
+                category.subItems.forEach(sub => {
+                    const key = `${currentCatId}.${sub.id}`;
+                    const hasContent = !!appData.content[key];
 
-                sessionGroups.forEach(group => {
-                    const isCluster = group.length > 1;
-                    const isClusterActive = group.some(s => s.id === currentSubId);
-
-                    const groupWrapper = document.createElement('div');
-                    if (isCluster) {
-                        groupWrapper.className = `session-group-cluster ${isClusterActive ? 'active-cluster' : ''}`;
-                    }
-
-                    group.forEach(sub => {
-                        const key = `${currentCatId}.${sub.id}`;
-                        const hasContent = !!appData.content[key];
-
-                        const subBtn = document.createElement('button');
-                        subBtn.className = `sub-nav-btn ${sub.id === currentSubId ? 'active' : ''}`;
-                        subBtn.innerHTML = `
-                            <i class="fa-regular fa-file-lines"></i>
-                            <span>${sub.title}</span>
-                            ${hasContent ? '<span class="badge-has-content" title="Has content"></span>' : ''}
-                        `;
-                        subBtn.onclick = () => selectSubCategory(sub.id);
-                        groupWrapper.appendChild(subBtn);
-                    });
-
-                    subContainer.appendChild(groupWrapper);
+                    const subBtn = document.createElement('button');
+                    subBtn.className = `sub-nav-btn ${sub.id === currentSubId ? 'active' : ''}`;
+                    subBtn.innerHTML = `
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span>${sub.title}</span>
+                        ${hasContent ? '<span class="badge-has-content" title="Has content"></span>' : ''}
+                    `;
+                    subBtn.onclick = () => selectSubCategory(sub.id);
+                    subContainer.appendChild(subBtn);
                 });
             } else {
                 subContainer.innerHTML = '<div style="padding:12px; font-size:0.8rem; color:var(--text-muted);">No sub-items</div>';
@@ -1328,14 +1157,11 @@
 
         function renderPresentationStage() {
             const stage = document.getElementById('presentationView');
+            if (!stage) return;
             const currentKey = `${currentCatId}.${currentSubId}`;
             const item = appData.content[currentKey];
             const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
             const sub = cat ? cat.subItems.find(s => s.id === currentSubId) : null;
-
-            currentCarouselIndex = 0;
-            const viewport = document.getElementById('viewportArea');
-            if (viewport) viewport.scrollTop = 0;
 
             if (!item) {
                 stage.innerHTML = `
@@ -1356,45 +1182,21 @@
                 return;
             }
 
-            let displayKeyTag = currentKey;
-            if (cat) {
-                const groups = getGroupedSessions(cat.subItems, currentCatId);
-                const activeGroup = groups.find(g => g.some(s => s.id === currentSubId));
-                if (activeGroup && activeGroup.length > 1) {
-                    displayKeyTag = `${currentCatId}.${activeGroup[0].id} - ${activeGroup[activeGroup.length - 1].id}`;
-                }
-            }
-
             let mediaHtml = '';
             if (item.media && item.media.length > 0) {
-                const hasMultiple = item.media.length > 1;
                 mediaHtml = `
-                    <div class="media-carousel-container">
-                        ${hasMultiple ? `
-                            <button class="carousel-nav-btn prev" onclick="moveCarouselSlide(-1)" title="Previous Image (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="carousel-nav-btn next" onclick="moveCarouselSlide(1)" title="Next Image (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
-                        ` : ''}
-
-                        <div class="media-carousel-track" id="carouselTrack">
+                    <div class="media-showcase">
+                        <div class="section-label"><i class="fa-solid fa-photo-film"></i> Project Media & Demonstration:</div>
+                        <div class="media-grid">
                             ${item.media.map(m => `
-                                <div class="carousel-slide">
-                                    ${m.type === 'video'
+                                <div class="media-item">
+                                    ${m.type === 'video' 
                                         ? `<video controls src="${m.src}">Your browser does not support video (${m.src})</video>`
                                         : `<img src="${m.src}" alt="${m.title || 'Roboplanet Media'}" onerror="this.onerror=null; this.src='480180524_963685015906078_498895626263367070_n.jpg';">`
                                     }
+                                    <div class="media-caption"><i class="${m.type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-image'}"></i> ${m.title || m.src}</div>
                                 </div>
                             `).join('')}
-                        </div>
-
-                        ${hasMultiple ? `
-                            <div class="carousel-dots">
-                                ${item.media.map((_, i) => `<span class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="setCarouselSlide(${i})"></span>`).join('')}
-                            </div>
-                        ` : ''}
-
-                        <div class="carousel-caption-bar">
-                            <span id="carouselCaption"><i class="${item.media[0].type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-image'}"></i> ${item.media[0].title || item.media[0].src}</span>
-                            ${hasMultiple ? `<span id="carouselCounter" style="font-weight:700; color:var(--accent-orange);">1 / ${item.media.length}</span>` : ''}
                         </div>
                     </div>
                 `;
@@ -1419,7 +1221,7 @@
                 <div class="presentation-card">
                     <div class="pres-header">
                         <div>
-                            <span class="pres-key-tag"><i class="fa-solid fa-layer-group"></i> ${displayKeyTag}</span>
+                            <span class="pres-key-tag">${currentKey}</span>
                             <h1 class="pres-title">
                                 <i class="fa-solid fa-microchip" style="color:var(--accent-orange);"></i> ${item.title}
                             </h1>
@@ -1441,7 +1243,8 @@
 
         function loadDashboardForm() {
             const currentKey = `${currentCatId}.${currentSubId}`;
-            document.getElementById('dashActiveTargetDisplay').innerText = `Active Key: ${currentKey}`;
+            const targetDisplay = document.getElementById('dashActiveTargetDisplay');
+            if (targetDisplay) targetDisplay.innerText = `Active Key: ${currentKey}`;
 
             const item = appData.content[currentKey] || {
                 title: '',
@@ -1450,49 +1253,59 @@
                 links: []
             };
 
-            document.getElementById('inputTitle').value = item.title || '';
-            document.getElementById('inputDescription').value = item.description || '';
+            const inputTitle = document.getElementById('inputTitle');
+            if (inputTitle) inputTitle.value = item.title || '';
+
+            const inputApiKey = document.getElementById('inputApiKey');
+            if (inputApiKey) inputApiKey.value = GEMINI_API_KEY;
+
+            const inputDesc = document.getElementById('inputDescription');
+            if (inputDesc) inputDesc.value = item.description || '';
 
             const targetContainer = document.getElementById('targetKeysSelector');
-            targetContainer.innerHTML = '';
+            if (targetContainer) {
+                targetContainer.innerHTML = '';
+                appData.hierarchy.categories.forEach(cat => {
+                    cat.subItems.forEach(sub => {
+                        const key = `${cat.id}.${sub.id}`;
+                        const isCurrent = key === currentKey;
+                        const isLinked = appData.content[key] && appData.content[key] === appData.content[currentKey];
 
-            const currentHash = getContentHash(currentKey);
-
-            appData.hierarchy.categories.forEach(cat => {
-                cat.subItems.forEach(sub => {
-                    const key = `${cat.id}.${sub.id}`;
-                    const isCurrent = key === currentKey;
-                    const isLinked = currentHash && getContentHash(key) === currentHash;
-
-                    const label = document.createElement('label');
-                    label.className = `key-checkbox-label ${isCurrent || isLinked ? 'selected' : ''}`;
-                    label.innerHTML = `
-                        <input type="checkbox" name="targetKeyCheckbox" value="${key}" ${isCurrent || isLinked ? 'checked' : ''} onchange="this.parentElement.classList.toggle('selected', this.checked)">
-                        ${key}
-                    `;
-                    targetContainer.appendChild(label);
+                        const label = document.createElement('label');
+                        label.className = `key-checkbox-label ${isCurrent || isLinked ? 'selected' : ''}`;
+                        label.innerHTML = `
+                            <input type="checkbox" name="targetKeyCheckbox" value="${key}" ${isCurrent || isLinked ? 'checked' : ''} onchange="this.parentElement.classList.toggle('selected', this.checked)">
+                            ${key}
+                        `;
+                        targetContainer.appendChild(label);
+                    });
                 });
-            });
+            }
 
             const mediaCont = document.getElementById('mediaListContainer');
-            mediaCont.innerHTML = '';
-            if (item.media && item.media.length > 0) {
-                item.media.forEach(m => addMediaRow(m.type, m.src, m.title));
-            } else {
-                addMediaRow();
+            if (mediaCont) {
+                mediaCont.innerHTML = '';
+                if (item.media && item.media.length > 0) {
+                    item.media.forEach(m => addMediaRow(m.type, m.src, m.title));
+                } else {
+                    addMediaRow();
+                }
             }
 
             const linksCont = document.getElementById('linksListContainer');
-            linksCont.innerHTML = '';
-            if (item.links && item.links.length > 0) {
-                item.links.forEach(l => addLinkRow(l.url, l.title));
-            } else {
-                addLinkRow();
+            if (linksCont) {
+                linksCont.innerHTML = '';
+                if (item.links && item.links.length > 0) {
+                    item.links.forEach(l => addLinkRow(l.url, l.title));
+                } else {
+                    addLinkRow();
+                }
             }
         }
 
         function addMediaRow(type = 'image', src = '', title = '') {
             const cont = document.getElementById('mediaListContainer');
+            if (!cont) return;
             const row = document.createElement('div');
             row.className = 'media-input-row';
             row.innerHTML = `
@@ -1509,6 +1322,7 @@
 
         function addLinkRow(url = '', title = '') {
             const cont = document.getElementById('linksListContainer');
+            if (!cont) return;
             const row = document.createElement('div');
             row.className = 'link-input-row';
             row.innerHTML = `
@@ -1565,8 +1379,80 @@
             selectCategory(currentCatId, currentSubId);
         }
 
+        async function enhanceWithGemini() {
+            const descInput = document.getElementById('inputDescription');
+            const titleInput = document.getElementById('inputTitle');
+            const rawText = descInput.value.trim() || titleInput.value.trim();
+
+            if (!rawText) {
+                alert("Please enter some text or notes in the details box first!");
+                return;
+            }
+
+            if (!GEMINI_API_KEY || GEMINI_API_KEY.length < 15) {
+                alert("Please paste a valid Gemini API Key in the API Key box below and click 'Save Key'!");
+                return;
+            }
+
+            const btnAi = document.getElementById('btnAiMagic');
+            btnAi.disabled = true;
+            btnAi.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Summarizing with AI...`;
+
+            const promptText = `
+You are an expert STEM curriculum author for Roboplanet Robotics Academy.
+Analyze the following text and write a smart, highly accurate summary in English based EXCLUSIVELY on this input:
+"${rawText}"
+
+STRICT FORMAT RULES:
+1. Write exactly 2 complete, well-formed sentences in English summarizing the user's specific text.
+2. Follow with exactly 2 bullet points highlighting key outcomes specific to this topic.
+3. Do not invent generic filler. Base the summary 100% on the user's input.
+4. Return ONLY valid HTML formatted inside a <div> with <p> and <ul><li> tags without any markdown fences (\`\`\`html).
+            `;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: promptText }]
+                        }],
+                        generationConfig: {
+                            temperature: 0.4,
+                            maxOutputTokens: 300
+                        }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error.message || "API Error");
+                }
+
+                if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
+                    let formattedHtml = data.candidates[0].content.parts[0].text.trim();
+                    formattedHtml = formattedHtml.replace(/```html/gi, '').replace(/```/g, '').trim();
+                    descInput.value = formattedHtml;
+                    showToast("AI Summary generated successfully!");
+                } else {
+                    throw new Error("Invalid response format from Gemini");
+                }
+            } catch (err) {
+                console.error("Gemini Error:", err);
+                alert("Gemini API Error: " + err.message + "\n\nPlease verify your Gemini API Key starts with 'AIzaSy...'");
+            } finally {
+                btnAi.disabled = false;
+                btnAi.innerHTML = `<i class="fa-solid fa-robot"></i> Summarize in 2 Lines (AI)`;
+            }
+        }
+
         function renderCategoryManagerList() {
             const list = document.getElementById('primaryCatsList');
+            if (!list) return;
             list.innerHTML = '';
 
             appData.hierarchy.categories.forEach(cat => {
@@ -1580,7 +1466,8 @@
                 `;
                 list.appendChild(li);
             });
-            document.getElementById('catEditActiveName').innerText = currentCatId;
+            const editTitle = document.getElementById('catEditActiveName');
+            if (editTitle) editTitle.innerText = currentCatId;
         }
 
         function addNewPrimaryCategory() {
@@ -1627,6 +1514,7 @@
         function renderSubCategoryManagerList() {
             const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
             const list = document.getElementById('subCatsList');
+            if (!list) return;
             list.innerHTML = '';
             if (!cat || !cat.subItems) return;
 
@@ -1720,6 +1608,7 @@
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
+            if (!toast) return;
             document.getElementById('toastMsg').innerText = msg;
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3500);
