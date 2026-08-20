@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roboplanet - Robotics Presentation & Curriculum Platform</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #5E2B8E;
+            --primary-dark: #3F1B63;
+            --primary-light: #7E3FB8;
+            --accent-orange: #FF9F1C;
+            --accent-orange-hover: #E08507;
+            --bg-body-default: #0F0C20;
+            --bg-body-pres: #1B1538;
+            --bg-card: #1A1535;
+            --bg-card-pres: #221A42;
+            --text-light: #F8F9FA;
+            --text-muted: #A5A2C2;
+            --border-color: rgba(255, 159, 28, 0.2);
+            --sidebar-width: 210px;
+            --subsidebar-width: 190px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body-default);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease;
+        }
+
+        body.presentation-mode {
+            background-color: var(--bg-body-pres);
+        }
+
+        /* Top Navbar */
+        .navbar {
+            background: linear-gradient(90deg, #1E1742 0%, #301859 100%);
+            border-bottom: 2px solid var(--accent-orange);
+            padding: 8px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo svg {
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 2px 8px rgba(255,159,28,0.4));
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .brand-title span {
+            color: var(--accent-orange);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-tab-toggle {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            padding: 7px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.88rem;
+        }
+
+        .btn-tab-toggle.active {
+            background: var(--accent-orange);
+            color: #1a0f2e;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 15px rgba(255,159,28,0.4);
+        }
+
+        .btn-tab-toggle:hover:not(.active) {
+            background: rgba(255, 159, 28, 0.15);
+            border-color: var(--accent-orange);
+        }
+
+        /* Layout Container */
+        .app-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 58px);
+            overflow: hidden;
+        }
+
+        /* Left Sidebars */
+        .main-sidebar {
+            width: var(--sidebar-width);
+            background-color: #140F2E;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .sub-sidebar {
+            width: var(--subsidebar-width);
+            background-color: #1A133B;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        body.presentation-mode .main-sidebar {
+            width: 160px;
+            background-color: rgba(20, 15, 46, 0.88);
+        }
+
+        body.presentation-mode .sub-sidebar {
+            width: 160px;
+            background-color: rgba(26, 19, 59, 0.88);
+        }
+
+        .sidebar-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+            padding: 12px 14px 4px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .nav-item-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            color: var(--text-muted);
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-left: 3px solid transparent;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.presentation-mode .nav-item-btn {
+            padding: 8px 10px;
+            font-size: 0.8rem;
+        }
+
+        .nav-item-btn:hover {
+            color: var(--text-light);
+            background: rgba(94, 43, 142, 0.25);
+        }
+
+        .nav-item-btn.active {
+            background: linear-gradient(90deg, rgba(94, 43, 142, 0.6) 0%, rgba(255, 159, 28, 0.15) 100%);
+            color: var(--accent-orange);
+            border-left: 4px solid var(--accent-orange);
+            font-weight: 800;
+        }
+
+        /* Grouped Sidebar Cluster */
+        .session-group-cluster {
+            border: 1.5px dashed rgba(255, 159, 28, 0.55);
+            background: rgba(255, 159, 28, 0.04);
+            border-radius: 8px;
+            margin: 4px 6px;
+            padding: 3px 0;
+            transition: border-color 0.2s;
+        }
+
+        .session-group-cluster.active-cluster {
+            border-color: var(--accent-orange);
+            background: rgba(255, 159, 28, 0.09);
+            box-shadow: 0 0 10px rgba(255, 159, 28, 0.2);
+        }
+
+        .sub-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            width: calc(100% - 10px);
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            border-radius: 6px;
+            margin: 2px 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        body.presentation-mode .sub-nav-btn {
+            padding: 6px 8px;
+            font-size: 0.76rem;
+        }
+
+        .sub-nav-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-nav-btn.active {
+            background: var(--primary-purple);
+            color: #FFF;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(94,43,142,0.4);
+        }
+
+        .sub-nav-btn .badge-has-content {
+            width: 7px;
+            height: 7px;
+            background-color: var(--accent-orange);
+            border-radius: 50%;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* 3rd Column: Stage Viewport */
+        .stage-viewport {
+            flex: 1;
+            background: radial-gradient(circle at 80% 20%, rgba(94,43,142,0.2) 0%, rgba(15,12,32,0.6) 70%);
+            overflow-y: auto;
+            padding: 20px 30px;
+            position: relative;
+            scroll-behavior: smooth;
+            transition: all 0.3s ease;
+        }
+
+        /* Presentation Card */
+        .presentation-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 159, 28, 0.25);
+            border-radius: 16px;
+            padding: 22px 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.35s ease-in-out;
+            transition: all 0.3s ease;
+        }
+
+        body.presentation-mode .presentation-card {
+            background: var(--bg-card-pres);
+            border-color: rgba(255, 159, 28, 0.35);
+            padding: 22px 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pres-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid rgba(255, 159, 28, 0.25);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .pres-key-tag {
+            background: rgba(255, 159, 28, 0.15);
+            color: var(--accent-orange);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid var(--accent-orange);
+            display: inline-block;
+        }
+
+        .pres-title {
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        body.presentation-mode .edit-dashboard-btn,
+        body.presentation-mode .section-label,
+        body.presentation-mode .pres-description-box h3,
+        body.presentation-mode .pres-description-box h4 {
+            display: none !important;
+        }
+
+        /* Description Box */
+        .pres-description-box {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #D6D3E6;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 10px 16px;
+            border-radius: 10px;
+            border-left: 3.5px solid var(--accent-orange);
+        }
+
+        .pres-description-box p {
+            margin-bottom: 5px;
+            color: #E6E4F0;
+        }
+
+        .pres-description-box ul, .pres-description-box ol {
+            padding-left: 20px;
+            margin-bottom: 3px;
+        }
+
+        .pres-description-box li {
+            margin-bottom: 3px;
+            font-size: 0.85rem;
+        }
+
+        /* Horizontal Media Carousel */
+        .media-carousel-container {
+            position: relative;
+            width: 100%;
+            background: #110D27;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+            margin-top: 14px;
+        }
+
+        .media-carousel-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #0B081C;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 440px;
+            object-fit: contain;
+            display: block;
+            background: #0B081C;
+        }
+
+        .carousel-slide video {
+            width: 100%;
+            height: 440px;
+            object-fit: contain;
+            display: block;
+            background: #000;
+        }
+
+        .carousel-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            background: rgba(30, 23, 66, 0.85);
+            border: 1.5px solid var(--accent-orange);
+            color: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        .carousel-nav-btn:hover {
+            background: var(--accent-orange);
+            color: #120924;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 15px rgba(255,159,28,0.5);
+        }
+
+        .carousel-nav-btn.prev {
+            left: 14px;
+        }
+
+        .carousel-nav-btn.next {
+            right: 14px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 42px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.4);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-orange);
+            transform: scale(1.3);
+            width: 18px;
+            border-radius: 8px;
+        }
+
+        .carousel-caption-bar {
+            width: 100%;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-align: center;
+            background: #161130;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .project-link-btn {
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-dark) 100%);
+            color: #FFF;
+            text-decoration: none;
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--primary-light);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(94,43,142,0.3);
+            font-size: 0.88rem;
+        }
+
+        .project-link-btn:hover {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, #E08507 100%);
+            color: #120924;
+            border-color: var(--accent-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,159,28,0.4);
+        }
+
+        /* Dashboard Mode */
+        .dashboard-panel {
+            max-width: 1050px;
+            margin: 0 auto;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        .card-custom {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 159, 28, 0.2);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #110D27;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #FFF;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 10px rgba(255, 159, 28, 0.2);
+        }
+
+        .target-keys-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 8px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 8px;
+            background: #110D27;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .key-checkbox-label {
+            background: rgba(255,255,255,0.05);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .key-checkbox-label.selected {
+            background: rgba(255, 159, 28, 0.2);
+            color: var(--accent-orange);
+            border-color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        .btn-save {
+            background: var(--accent-orange);
+            color: #120924;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(255,159,28,0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover {
+            background: #E08507;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #FFF;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .media-input-row, .link-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .category-manager-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .list-group-custom {
+            list-style: none;
+            background: #110D27;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .list-group-item-custom {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #1E1742;
+            border: 1px solid var(--accent-orange);
+            color: #FFF;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .empty-placeholder {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-purple);
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .app-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .main-sidebar, .sub-sidebar {
+                width: 100% !important;
+                max-height: 160px;
+            }
+            .stage-viewport {
+                padding: 12px !important;
+            }
+            .carousel-slide img, .carousel-slide video {
+                height: 280px !important;
+            }
+            .category-manager-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="presentation-mode">
+
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <a href="#" class="brand-logo">
+            <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="18" r="8" fill="#5E2B8E" />
+                <path d="M96,18 L104,18 L104,38 L96,38 Z" fill="#5E2B8E" />
+                <ellipse cx="100" cy="85" rx="55" ry="48" fill="#5E2B8E" />
+                <path d="M 25 90 C 25 65, 175 65, 175 90 C 175 110, 25 110, 25 90 Z" fill="none" stroke="#FF9F1C" stroke-width="11" stroke-linecap="round" />
+                <circle cx="160" cy="72" r="12" fill="#5E2B8E" stroke="#FF9F1C" stroke-width="2"/>
+                <circle cx="157" cy="69" r="3" fill="#FFF"/>
+                <circle cx="164" cy="74" r="2" fill="#FFF"/>
+                <path d="M 85 105 Q 100 120 115 105" fill="none" stroke="#FFF" stroke-width="4" stroke-linecap="round" />
+                <path d="M 55 130 L 145 130 L 145 155 C 145 185, 55 185, 55 155 Z" fill="#5E2B8E" />
+                <path d="M 55 145 L 35 155 L 20 135" fill="none" stroke="#5E2B8E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="35" cy="155" r="5" fill="#FFF" stroke="#5E2B8E" stroke-width="3"/>
+                <path d="M 145 145 L 165 155 L 180 135" fill="none" stroke="#5E2B8E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="165" cy="155" r="5" fill="#FFF" stroke="#5E2B8E" stroke-width="3"/>
+                <path d="M 12 130 Q 20 145 28 130" fill="none" stroke="#5E2B8E" stroke-width="5" stroke-linecap="round"/>
+                <path d="M 172 130 Q 180 145 188 130" fill="none" stroke="#5E2B8E" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="100" cy="205" rx="30" ry="4" fill="#5E2B8E" opacity="0.8"/>
+            </svg>
+            <div class="brand-title">ROBO<span>PLANET</span> <span style="font-size:0.75rem; font-weight:400; color:var(--text-muted); margin-left:6px;">| Presentation Platform</span></div>
+        </a>
+
+        <div class="nav-actions">
+            <button class="btn-tab-toggle active" id="btnModePres" onclick="switchMode('presentation')">
+                <i class="fa-solid fa-chalkboard-user"></i> Presentation Mode
+            </button>
+            <button class="btn-tab-toggle" id="btnModeDash" onclick="switchMode('dashboard')">
+                <i class="fa-solid fa-sliders"></i> Dashboard
+            </button>
+            <button class="btn-tab-toggle" id="btnFullScreen" onclick="toggleFullScreen()" title="Toggle Fullscreen (F)">
+                <i class="fa-solid fa-expand" id="fullScreenIcon"></i> Full Screen
+            </button>
+            <button class="btn-tab-toggle" onclick="exportData()" title="Export JSON backup file">
+                <i class="fa-solid fa-download"></i> Export Data
+            </button>
+            <label class="btn-tab-toggle" style="cursor:pointer;" title="Import saved JSON file">
+                <i class="fa-solid fa-upload"></i> Import
+                <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)">
+            </label>
+        </div>
+    </header>
+
+    <!-- Workspace Container -->
+    <div class="app-container">
+        <!-- 1st Column: Primary Categories -->
+        <aside class="main-sidebar">
+            <div class="sidebar-section-title">
+                <span><i class="fa-solid fa-planet-ringed"></i> Main Levels</span>
+            </div>
+            <div id="primaryMenuContainer"></div>
+        </aside>
+
+        <!-- 2nd Column: Sub-Categories -->
+        <aside class="sub-sidebar">
+            <div class="sidebar-section-title" id="subSidebarTitle">
+                <span><i class="fa-solid fa-list-check"></i> Sessions</span>
+            </div>
+            <div id="subMenuContainer"></div>
+        </aside>
+
+        <!-- 3rd Column: Stage Viewport -->
+        <main class="stage-viewport" id="viewportArea">
+            <div id="presentationView"></div>
+
+            <!-- Dashboard / Content Manager -->
+            <div id="dashboardView" class="dashboard-panel" style="display: none;">
+                <div class="card-custom">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">
+                        <h2 style="color:var(--accent-orange); font-size:1.25rem;">
+                            <i class="fa-solid fa-pen-to-square"></i> Content Manager
+                        </h2>
+                        <span id="dashActiveTargetDisplay" class="pres-key-tag">Active Key: roboplanet.about</span>
+                    </div>
+
+                    <form id="contentForm" onsubmit="saveContentItem(event)">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-network-wired" style="color:var(--accent-orange);"></i> Map Content to Multiple Sessions/Sections:
+                            </label>
+                            <div class="target-keys-badges" id="targetKeysSelector"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-heading" style="color:var(--accent-orange);"></i> Session / Topic Title:</label>
+                            <input type="text" id="inputTitle" class="form-control" placeholder="e.g. Smart Autonomous Robotics Project" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label"><i class="fa-solid fa-align-left" style="color:var(--accent-orange);"></i> Short Summary & Bullet Points (HTML Supported):</label>
+                            <textarea id="inputDescription" class="form-control" rows="5" placeholder="Write or paste details..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-photo-film" style="color:var(--accent-orange);"></i> Large Showcase Media (Image/Video files in same root directory):
+                            </label>
+                            <div id="mediaListContainer"></div>
+                            <button type="button" class="btn-secondary" onclick="addMediaRow()">
+                                <i class="fa-solid fa-plus"></i> Add Media File
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fa-solid fa-link" style="color:var(--accent-orange);"></i> Interactive Project Links:
+                            </label>
+                            <div id="linksListContainer"></div>
+                            <button type="button" class="btn-secondary" onclick="addLinkRow()">
+                                <i class="fa-solid fa-plus"></i> Add Project Link
+                            </button>
+                        </div>
+
+                        <div style="text-align:right; margin-top:20px;">
+                            <button type="submit" class="btn-save">
+                                <i class="fa-solid fa-floppy-disk"></i> Save & Apply Content
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Category Manager -->
+                <div class="card-custom">
+                    <h2 style="color:var(--accent-orange); font-size:1.2rem; margin-bottom:12px;">
+                        <i class="fa-solid fa-folder-tree"></i> Level & Hierarchy Management (Add / Delete)
+                    </h2>
+                    <div class="category-manager-grid">
+                        <div>
+                            <label class="form-label">Add New Level / Category:</label>
+                            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                                <input type="text" id="newCatId" class="form-control" placeholder="ID: m3" style="width:90px;">
+                                <input type="text" id="newCatName" class="form-control" placeholder="Level Name">
+                                <button type="button" class="btn-save" style="padding:7px 14px; font-size:0.85rem;" onclick="addNewPrimaryCategory()">Add</button>
+                            </div>
+                            <ul class="list-group-custom" id="primaryCatsList"></ul>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Manage Sessions for Level (<span id="catEditActiveName">j1</span>):</label>
+                            <div style="display:flex; gap:8px; margin-bottom:10px;">
+                                <input type="text" id="newSubId" class="form-control" placeholder="Code: s13" style="width:90px;">
+                                <input type="text" id="newSubName" class="form-control" placeholder="Session Name">
+                                <button type="button" class="btn-save" style="padding:7px 14px; font-size:0.85rem;" onclick="addNewSubCategory()">Add</button>
+                            </div>
+                            <ul class="list-group-custom" id="subCatsList"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast-notification">
+        <i class="fa-solid fa-circle-check" style="color:var(--accent-orange); font-size:1.1rem;"></i>
+        <span id="toastMsg">Operation successful!</span>
+    </div>
+
+    <script>
+        const defaultHierarchy = {
+            categories: [
+                {
+                    id: "roboplanet",
+                    title: "Roboplanet",
+                    icon: "fa-robot",
+                    subItems: [
+                        { id: "about", title: "About Roboplanet" },
+                        { id: "speaker", title: "Speaker: Eng. Ahmed" },
+                        { id: "portfolio", title: "Company Track Record" }
+                    ]
+                },
+                { id: "j1", title: "Level J1", icon: "fa-cubes", subItems: generateStandardSessions() },
+                { id: "j2", title: "Level J2", icon: "fa-cubes", subItems: generateStandardSessions() },
+                { id: "j3", title: "Level J3", icon: "fa-microchip", subItems: generateStandardSessions() },
+                { id: "j4", title: "Level J4", icon: "fa-microchip", subItems: generateStandardSessions() },
+                { id: "j5", title: "Level J5", icon: "fa-brain", subItems: generateStandardSessions() },
+                { id: "j6", title: "Level J6", icon: "fa-brain", subItems: generateStandardSessions() },
+                { id: "m1", title: "Level M1", icon: "fa-gears", subItems: generateStandardSessions() },
+                { id: "m2", title: "Level M2", icon: "fa-gears", subItems: generateStandardSessions() }
+            ]
+        };
+
+        function generateStandardSessions() {
+            const list = [{ id: "objectives", title: "🎯 Objectives" }];
+            for (let i = 1; i <= 12; i++) {
+                list.push({ id: `s${i}`, title: `Session ${i}` });
+            }
+            return list;
+        }
+
+        const defaultContentStore = {
+            "roboplanet.about": {
+                title: "Roboplanet STEM & Robotics Academy",
+                description: `
+                    <div>
+                        <h4 style="color:#FF9F1C; margin-bottom:4px;"><i class="fa-solid fa-microchip"></i> Overview:</h4>
+                        <p>We deliver an engaging hands-on STEM experience bridging robotics, coding, and AI fundamentals.<br>Students build, program, and iterate real-world smart robotic systems through project-based teamwork.</p>
+                    </div>
+                `,
+                media: [
+                    { type: "image", src: "480180524_963685015906078_498895626263367070_n.jpg", title: "Roboplanet Academy Mascot Logo" }
+                ],
+                links: [
+                    { url: "https://roboplanet.org", title: "Visit Academy Portal" }
+                ]
+            },
+            "roboplanet.speaker": {
+                title: "Meet The Speaker - Eng. Ahmed Elsayed",
+                description: `
+                    <div>
+                        <p>Lead Robotics Pedagogy Director with 10+ years shaping school STEM labs and competition cohorts.<br>Expert in embedded firmware, computer vision, and mentoring award-winning WRO & FLL teams.</p>
+                    </div>
+                `,
+                media: [],
+                links: []
+            },
+            "roboplanet.portfolio": {
+                title: "Track Record & School Partnerships",
+                description: `
+                    <div>
+                        <p>Over 25+ partner schools and 4,500+ graduated students across our comprehensive robotics tracks.<br>Winner of 18 regional awards in robotics competitions and STEM innovation leagues.</p>
+                    </div>
+                `,
+                media: [],
+                links: []
+            },
+            "j1.objectives": {
+                title: "Level J1: Learning Objectives & Outcomes",
+                description: `
+                    <div>
+                        <h4 style="color:#FF9F1C; margin-bottom:4px;"><i class="fa-solid fa-star"></i> Foundation Goals:</h4>
+                        <p>Introduces mechanical gear assemblies, simple motorized mechanisms, and visual block coding logic.<br>Students build confidence by designing and testing functional robotic vehicles each session.</p>
+                    </div>
+                `,
+                media: [],
+                links: []
+            },
+            "j1.s1": {
+                title: "Project 1: Smart Autonomous Mobile Robot",
+                description: `
+                    <div>
+                        <h4 style="color:#FF9F1C; margin-bottom:4px;"><i class="fa-solid fa-microchip"></i> Learning Outcomes & Key Concepts:</h4>
+                        <p>Assembling dual-motor chassis with directional PWM velocity control for precise path navigation.<br>Developing algorithmic logic sequences, sensor feedback loops, and obstacle avoidance routines.</p>
+                    </div>
+                `,
+                media: [
+                    { type: "image", src: "robot_sample.jpg", title: "Students showcasing smart robotics projects" }
+                ],
+                links: [
+                    { url: "project1_simulator.html", title: "Launch Interactive Simulator" }
+                ]
+            }
+        };
+
+        defaultContentStore["j1.s2"] = defaultContentStore["j1.s1"];
+        defaultContentStore["j1.s3"] = defaultContentStore["j1.s1"];
+
+        let appData = {
+            hierarchy: JSON.parse(localStorage.getItem('roboplanet_hierarchy_compact')) || defaultHierarchy,
+            content: JSON.parse(localStorage.getItem('roboplanet_content_compact')) || defaultContentStore
+        };
+
+        let currentCatId = "roboplanet";
+        let currentSubId = "about";
+        let currentMode = "presentation";
+        let currentCarouselIndex = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPrimarySidebar();
+            selectCategory(currentCatId, currentSubId);
+            applyModeStyles();
+            setupKeyboardNavigation();
+            setupFullscreenListener();
+        });
+
+        /* --- Helper: Get Content Hash for Exact Equivalence Check --- */
+        function getContentHash(key) {
+            const item = appData.content[key];
+            if (!item) return null;
+            return JSON.stringify({
+                title: (item.title || '').trim(),
+                description: (item.description || '').trim(),
+                media: item.media || [],
+                links: item.links || []
+            });
+        }
+
+        /* --- Helper: Cluster Consecutive Sessions With Identical Content --- */
+        function getGroupedSessions(subItems, catId) {
+            const groups = [];
+            let currentGroup = [];
+
+            subItems.forEach((sub, idx) => {
+                const key = `${catId}.${sub.id}`;
+                const hash = getContentHash(key);
+
+                if (currentGroup.length === 0) {
+                    currentGroup.push({ ...sub, key, hash });
+                } else {
+                    const prev = currentGroup[currentGroup.length - 1];
+                    if (hash && prev.hash && hash === prev.hash) {
+                        currentGroup.push({ ...sub, key, hash });
+                    } else {
+                        groups.push([...currentGroup]);
+                        currentGroup = [{ ...sub, key, hash }];
+                    }
+                }
+            });
+
+            if (currentGroup.length > 0) {
+                groups.push(currentGroup);
+            }
+            return groups;
+        }
+
+        /* --- Fullscreen Feature --- */
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    showToast(`Error entering fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function setupFullscreenListener() {
+            document.addEventListener('fullscreenchange', () => {
+                const icon = document.getElementById('fullScreenIcon');
+                if (document.fullscreenElement) {
+                    icon.classList.remove('fa-expand');
+                    icon.classList.add('fa-compress');
+                } else {
+                    icon.classList.remove('fa-compress');
+                    icon.classList.add('fa-expand');
+                }
+            });
+        }
+
+        /* --- Keyboard Navigation System with Smart Cluster Jumping --- */
+        function setupKeyboardNavigation() {
+            window.addEventListener('keydown', (e) => {
+                if (currentMode !== 'presentation') return;
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+                if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+
+                if (e.key === 'f' || e.key === 'F') {
+                    e.preventDefault();
+                    toggleFullScreen();
+                    return;
+                }
+
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    moveCarouselSlide(1);
+                    return;
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    moveCarouselSlide(-1);
+                    return;
+                }
+
+                const viewport = document.getElementById('viewportArea');
+                if (!viewport) return;
+
+                const scrollStep = Math.max(viewport.clientHeight * 0.75, 300);
+                const maxScroll = viewport.scrollHeight - viewport.clientHeight;
+                const isAtBottom = (viewport.scrollTop + viewport.clientHeight) >= (viewport.scrollHeight - 20);
+                const isAtTop = viewport.scrollTop <= 20;
+
+                if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    if (isAtBottom || maxScroll <= 5) {
+                        navigateNextSmart();
+                    } else {
+                        viewport.scrollBy({ top: scrollStep, behavior: 'smooth' });
+                    }
+                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    if (isAtTop || maxScroll <= 5) {
+                        navigatePrevSmart();
+                    } else {
+                        viewport.scrollBy({ top: -scrollStep, behavior: 'smooth' });
+                    }
+                }
+            });
+        }
+
+        /* --- Smart Next Navigation (Jumps identical clusters) --- */
+        function navigateNextSmart() {
+            const catIndex = appData.hierarchy.categories.findIndex(c => c.id === currentCatId);
+            if (catIndex === -1) return;
+
+            const category = appData.hierarchy.categories[catIndex];
+            const groups = getGroupedSessions(category.subItems, currentCatId);
+
+            const groupIdx = groups.findIndex(g => g.some(item => item.id === currentSubId));
+
+            if (groupIdx !== -1 && groupIdx < groups.length - 1) {
+                const nextGroup = groups[groupIdx + 1];
+                selectSubCategory(nextGroup[0].id);
+                showToast(nextGroup.length > 1 ? `Group: ${nextGroup[0].title} - ${nextGroup[nextGroup.length - 1].title}` : `Session: ${nextGroup[0].title}`);
+            } else if (catIndex < appData.hierarchy.categories.length - 1) {
+                const nextCat = appData.hierarchy.categories[catIndex + 1];
+                if (nextCat.subItems && nextCat.subItems.length > 0) {
+                    selectCategory(nextCat.id, nextCat.subItems[0].id);
+                    showToast(`Level: ${nextCat.title}`);
+                }
+            }
+        }
+
+        /* --- Smart Prev Navigation (Jumps identical clusters) --- */
+        function navigatePrevSmart() {
+            const catIndex = appData.hierarchy.categories.findIndex(c => c.id === currentCatId);
+            if (catIndex === -1) return;
+
+            const category = appData.hierarchy.categories[catIndex];
+            const groups = getGroupedSessions(category.subItems, currentCatId);
+
+            const groupIdx = groups.findIndex(g => g.some(item => item.id === currentSubId));
+
+            if (groupIdx > 0) {
+                const prevGroup = groups[groupIdx - 1];
+                selectSubCategory(prevGroup[0].id);
+                showToast(prevGroup.length > 1 ? `Group: ${prevGroup[0].title} - ${prevGroup[prevGroup.length - 1].title}` : `Session: ${prevGroup[0].title}`);
+            } else if (catIndex > 0) {
+                const prevCat = appData.hierarchy.categories[catIndex - 1];
+                if (prevCat.subItems && prevCat.subItems.length > 0) {
+                    const prevGroups = getGroupedSessions(prevCat.subItems, prevCat.id);
+                    const lastGroup = prevGroups[prevGroups.length - 1];
+                    selectCategory(prevCat.id, lastGroup[0].id);
+                    showToast(`Level: ${prevCat.title}`);
+                }
+            }
+        }
+
+        /* --- Carousel Slides Handler --- */
+        function moveCarouselSlide(direction) {
+            const currentKey = `${currentCatId}.${currentSubId}`;
+            const item = appData.content[currentKey];
+            if (!item || !item.media || item.media.length <= 1) return;
+
+            currentCarouselIndex += direction;
+            if (currentCarouselIndex >= item.media.length) {
+                currentCarouselIndex = 0;
+            } else if (currentCarouselIndex < 0) {
+                currentCarouselIndex = item.media.length - 1;
+            }
+
+            updateCarouselView();
+        }
+
+        function setCarouselSlide(index) {
+            currentCarouselIndex = index;
+            updateCarouselView();
+        }
+
+        function updateCarouselView() {
+            const track = document.getElementById('carouselTrack');
+            if (track) {
+                track.style.transform = `translateX(-${currentCarouselIndex * 100}%)`;
+            }
+
+            document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentCarouselIndex);
+            });
+
+            const currentKey = `${currentCatId}.${currentSubId}`;
+            const item = appData.content[currentKey];
+            if (item && item.media && item.media[currentCarouselIndex]) {
+                const activeMedia = item.media[currentCarouselIndex];
+                const captionEl = document.getElementById('carouselCaption');
+                const counterEl = document.getElementById('carouselCounter');
+                if (captionEl) captionEl.innerHTML = `<i class="${activeMedia.type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-image'}"></i> ${activeMedia.title || activeMedia.src}`;
+                if (counterEl) counterEl.innerText = `${currentCarouselIndex + 1} / ${item.media.length}`;
+            }
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            applyModeStyles();
+
+            if (mode === 'presentation') {
+                document.getElementById('presentationView').style.display = 'block';
+                document.getElementById('dashboardView').style.display = 'none';
+                renderPresentationStage();
+            } else {
+                document.getElementById('presentationView').style.display = 'none';
+                document.getElementById('dashboardView').style.display = 'block';
+                loadDashboardForm();
+            }
+        }
+
+        function applyModeStyles() {
+            const isPres = currentMode === 'presentation';
+            document.body.classList.toggle('presentation-mode', isPres);
+            document.getElementById('btnModePres').classList.toggle('active', isPres);
+            document.getElementById('btnModeDash').classList.toggle('active', !isPres);
+        }
+
+        function renderPrimarySidebar() {
+            const container = document.getElementById('primaryMenuContainer');
+            container.innerHTML = '';
+
+            appData.hierarchy.categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `nav-item-btn ${cat.id === currentCatId ? 'active' : ''}`;
+                btn.innerHTML = `
+                    <span><i class="fa-solid ${cat.icon || 'fa-folder'}"></i> ${cat.title}</span>
+                    <i class="fa-solid fa-chevron-right" style="font-size:0.7rem; opacity:0.6;"></i>
+                `;
+                btn.onclick = () => selectCategory(cat.id);
+                container.appendChild(btn);
+            });
+
+            renderCategoryManagerList();
+        }
+
+        function selectCategory(catId, specificSubId = null) {
+            currentCatId = catId;
+            const category = appData.hierarchy.categories.find(c => c.id === catId);
+            if (!category) return;
+
+            renderPrimarySidebar();
+
+            const subContainer = document.getElementById('subMenuContainer');
+            subContainer.innerHTML = '';
+            document.getElementById('subSidebarTitle').innerHTML = `<span><i class="fa-solid fa-bars-staggered"></i> ${category.title}</span>`;
+
+            if (category.subItems && category.subItems.length > 0) {
+                if (specificSubId && category.subItems.some(s => s.id === specificSubId)) {
+                    currentSubId = specificSubId;
+                } else if (!category.subItems.some(s => s.id === currentSubId)) {
+                    currentSubId = category.subItems[0].id;
+                }
+
+                const sessionGroups = getGroupedSessions(category.subItems, currentCatId);
+
+                sessionGroups.forEach(group => {
+                    const isCluster = group.length > 1;
+                    const isClusterActive = group.some(s => s.id === currentSubId);
+
+                    const groupWrapper = document.createElement('div');
+                    if (isCluster) {
+                        groupWrapper.className = `session-group-cluster ${isClusterActive ? 'active-cluster' : ''}`;
+                    }
+
+                    group.forEach(sub => {
+                        const key = `${currentCatId}.${sub.id}`;
+                        const hasContent = !!appData.content[key];
+
+                        const subBtn = document.createElement('button');
+                        subBtn.className = `sub-nav-btn ${sub.id === currentSubId ? 'active' : ''}`;
+                        subBtn.innerHTML = `
+                            <i class="fa-regular fa-file-lines"></i>
+                            <span>${sub.title}</span>
+                            ${hasContent ? '<span class="badge-has-content" title="Has content"></span>' : ''}
+                        `;
+                        subBtn.onclick = () => selectSubCategory(sub.id);
+                        groupWrapper.appendChild(subBtn);
+                    });
+
+                    subContainer.appendChild(groupWrapper);
+                });
+            } else {
+                subContainer.innerHTML = '<div style="padding:12px; font-size:0.8rem; color:var(--text-muted);">No sub-items</div>';
+            }
+
+            if (currentMode === 'presentation') {
+                renderPresentationStage();
+            } else {
+                loadDashboardForm();
+            }
+
+            renderSubCategoryManagerList();
+        }
+
+        function selectSubCategory(subId) {
+            currentSubId = subId;
+            selectCategory(currentCatId, subId);
+        }
+
+        function renderPresentationStage() {
+            const stage = document.getElementById('presentationView');
+            const currentKey = `${currentCatId}.${currentSubId}`;
+            const item = appData.content[currentKey];
+            const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
+            const sub = cat ? cat.subItems.find(s => s.id === currentSubId) : null;
+
+            currentCarouselIndex = 0;
+            const viewport = document.getElementById('viewportArea');
+            if (viewport) viewport.scrollTop = 0;
+
+            if (!item) {
+                stage.innerHTML = `
+                    <div class="presentation-card">
+                        <div class="pres-header">
+                            <div>
+                                <span class="pres-key-tag">${currentKey}</span>
+                                <h1 class="pres-title">${sub ? sub.title : currentKey}</h1>
+                            </div>
+                        </div>
+                        <div class="empty-placeholder">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <h3>No content has been added for this session yet.</h3>
+                            <p style="margin-top:8px;">Switch to the <strong style="color:var(--accent-orange); cursor:pointer;" onclick="switchMode('dashboard')">Dashboard</strong> to add description, videos, and interactive projects.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let displayKeyTag = currentKey;
+            if (cat) {
+                const groups = getGroupedSessions(cat.subItems, currentCatId);
+                const activeGroup = groups.find(g => g.some(s => s.id === currentSubId));
+                if (activeGroup && activeGroup.length > 1) {
+                    displayKeyTag = `${currentCatId}.${activeGroup[0].id} - ${activeGroup[activeGroup.length - 1].id}`;
+                }
+            }
+
+            let mediaHtml = '';
+            if (item.media && item.media.length > 0) {
+                const hasMultiple = item.media.length > 1;
+                mediaHtml = `
+                    <div class="media-carousel-container">
+                        ${hasMultiple ? `
+                            <button class="carousel-nav-btn prev" onclick="moveCarouselSlide(-1)" title="Previous Image (Left Arrow)"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button class="carousel-nav-btn next" onclick="moveCarouselSlide(1)" title="Next Image (Right Arrow)"><i class="fa-solid fa-chevron-right"></i></button>
+                        ` : ''}
+
+                        <div class="media-carousel-track" id="carouselTrack">
+                            ${item.media.map(m => `
+                                <div class="carousel-slide">
+                                    ${m.type === 'video'
+                                        ? `<video controls src="${m.src}">Your browser does not support video (${m.src})</video>`
+                                        : `<img src="${m.src}" alt="${m.title || 'Roboplanet Media'}" onerror="this.onerror=null; this.src='480180524_963685015906078_498895626263367070_n.jpg';">`
+                                    }
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        ${hasMultiple ? `
+                            <div class="carousel-dots">
+                                ${item.media.map((_, i) => `<span class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="setCarouselSlide(${i})"></span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="carousel-caption-bar">
+                            <span id="carouselCaption"><i class="${item.media[0].type === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-image'}"></i> ${item.media[0].title || item.media[0].src}</span>
+                            ${hasMultiple ? `<span id="carouselCounter" style="font-weight:700; color:var(--accent-orange);">1 / ${item.media.length}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            let linksHtml = '';
+            if (item.links && item.links.length > 0) {
+                linksHtml = `
+                    <div>
+                        <div class="links-container">
+                            ${item.links.map(l => `
+                                <a href="${l.url}" target="_blank" class="project-link-btn">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> ${l.title || l.url}
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            stage.innerHTML = `
+                <div class="presentation-card">
+                    <div class="pres-header">
+                        <div>
+                            <span class="pres-key-tag"><i class="fa-solid fa-layer-group"></i> ${displayKeyTag}</span>
+                            <h1 class="pres-title">
+                                <i class="fa-solid fa-microchip" style="color:var(--accent-orange);"></i> ${item.title}
+                            </h1>
+                        </div>
+                        <button class="btn-secondary edit-dashboard-btn" onclick="switchMode('dashboard')" title="Edit in Dashboard">
+                            <i class="fa-solid fa-pen"></i> Edit in Dashboard
+                        </button>
+                    </div>
+
+                    <div class="pres-description-box">
+                        ${item.description || '<p>No description provided.</p>'}
+                    </div>
+
+                    ${mediaHtml}
+                    ${linksHtml}
+                </div>
+            `;
+        }
+
+        function loadDashboardForm() {
+            const currentKey = `${currentCatId}.${currentSubId}`;
+            document.getElementById('dashActiveTargetDisplay').innerText = `Active Key: ${currentKey}`;
+
+            const item = appData.content[currentKey] || {
+                title: '',
+                description: '',
+                media: [],
+                links: []
+            };
+
+            document.getElementById('inputTitle').value = item.title || '';
+            document.getElementById('inputDescription').value = item.description || '';
+
+            const targetContainer = document.getElementById('targetKeysSelector');
+            targetContainer.innerHTML = '';
+
+            const currentHash = getContentHash(currentKey);
+
+            appData.hierarchy.categories.forEach(cat => {
+                cat.subItems.forEach(sub => {
+                    const key = `${cat.id}.${sub.id}`;
+                    const isCurrent = key === currentKey;
+                    const isLinked = currentHash && getContentHash(key) === currentHash;
+
+                    const label = document.createElement('label');
+                    label.className = `key-checkbox-label ${isCurrent || isLinked ? 'selected' : ''}`;
+                    label.innerHTML = `
+                        <input type="checkbox" name="targetKeyCheckbox" value="${key}" ${isCurrent || isLinked ? 'checked' : ''} onchange="this.parentElement.classList.toggle('selected', this.checked)">
+                        ${key}
+                    `;
+                    targetContainer.appendChild(label);
+                });
+            });
+
+            const mediaCont = document.getElementById('mediaListContainer');
+            mediaCont.innerHTML = '';
+            if (item.media && item.media.length > 0) {
+                item.media.forEach(m => addMediaRow(m.type, m.src, m.title));
+            } else {
+                addMediaRow();
+            }
+
+            const linksCont = document.getElementById('linksListContainer');
+            linksCont.innerHTML = '';
+            if (item.links && item.links.length > 0) {
+                item.links.forEach(l => addLinkRow(l.url, l.title));
+            } else {
+                addLinkRow();
+            }
+        }
+
+        function addMediaRow(type = 'image', src = '', title = '') {
+            const cont = document.getElementById('mediaListContainer');
+            const row = document.createElement('div');
+            row.className = 'media-input-row';
+            row.innerHTML = `
+                <select class="form-control media-type" style="width:120px;">
+                    <option value="image" ${type === 'image' ? 'selected' : ''}>Image</option>
+                    <option value="video" ${type === 'video' ? 'selected' : ''}>Video</option>
+                </select>
+                <input type="text" class="form-control media-src" placeholder="File name in root (e.g. robot1.png or vid.mp4)" value="${src}">
+                <input type="text" class="form-control media-title" placeholder="Caption / description" value="${title}">
+                <button type="button" class="btn-danger" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
+            `;
+            cont.appendChild(row);
+        }
+
+        function addLinkRow(url = '', title = '') {
+            const cont = document.getElementById('linksListContainer');
+            const row = document.createElement('div');
+            row.className = 'link-input-row';
+            row.innerHTML = `
+                <input type="text" class="form-control link-url" placeholder="URL: https://... or project.html" value="${url}" style="width:45%;">
+                <input type="text" class="form-control link-title" placeholder="Button Text (e.g. Launch Simulator)" value="${title}" style="width:45%;">
+                <button type="button" class="btn-danger" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
+            `;
+            cont.appendChild(row);
+        }
+
+        function saveContentItem(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('inputTitle').value.trim();
+            const description = document.getElementById('inputDescription').value.trim();
+
+            const media = [];
+            document.querySelectorAll('#mediaListContainer .media-input-row').forEach(row => {
+                const src = row.querySelector('.media-src').value.trim();
+                if (src) {
+                    media.push({
+                        type: row.querySelector('.media-type').value,
+                        src: src,
+                        title: row.querySelector('.media-title').value.trim()
+                    });
+                }
+            });
+
+            const links = [];
+            document.querySelectorAll('#linksListContainer .link-input-row').forEach(row => {
+                const url = row.querySelector('.link-url').value.trim();
+                if (url) {
+                    links.push({
+                        url: url,
+                        title: row.querySelector('.link-title').value.trim() || url
+                    });
+                }
+            });
+
+            const contentObj = { title, description, media, links };
+            const checkboxes = document.querySelectorAll('input[name="targetKeyCheckbox"]:checked');
+            
+            if (checkboxes.length === 0) {
+                const curKey = `${currentCatId}.${currentSubId}`;
+                appData.content[curKey] = contentObj;
+            } else {
+                checkboxes.forEach(cb => {
+                    appData.content[cb.value] = JSON.parse(JSON.stringify(contentObj));
+                });
+            }
+
+            persistData();
+            showToast(`Content successfully saved for (${checkboxes.length || 1}) items!`);
+            selectCategory(currentCatId, currentSubId);
+        }
+
+        function renderCategoryManagerList() {
+            const list = document.getElementById('primaryCatsList');
+            list.innerHTML = '';
+
+            appData.hierarchy.categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item-custom';
+                li.innerHTML = `
+                    <span><strong style="color:var(--accent-orange);">${cat.id}</strong> - ${cat.title}</span>
+                    <div>
+                        <button class="btn-danger" onclick="deletePrimaryCategory('${cat.id}')" ${cat.id === 'roboplanet' ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+            document.getElementById('catEditActiveName').innerText = currentCatId;
+        }
+
+        function addNewPrimaryCategory() {
+            const id = document.getElementById('newCatId').value.trim().toLowerCase();
+            const name = document.getElementById('newCatName').value.trim();
+
+            if (!id || !name) {
+                alert("Please enter both ID and level name!");
+                return;
+            }
+
+            if (appData.hierarchy.categories.some(c => c.id === id)) {
+                alert("This category ID already exists!");
+                return;
+            }
+
+            appData.hierarchy.categories.push({
+                id: id,
+                title: name,
+                icon: "fa-robot",
+                subItems: generateStandardSessions()
+            });
+
+            document.getElementById('newCatId').value = '';
+            document.getElementById('newCatName').value = '';
+            persistData();
+            selectCategory(id);
+            showToast(`Level (${name}) added successfully!`);
+        }
+
+        function deletePrimaryCategory(id) {
+            if (id === 'roboplanet') {
+                alert("Cannot delete primary Roboplanet category!");
+                return;
+            }
+            if (confirm(`Are you sure you want to delete level (${id}) and all its sessions?`)) {
+                appData.hierarchy.categories = appData.hierarchy.categories.filter(c => c.id !== id);
+                persistData();
+                selectCategory(appData.hierarchy.categories[0].id);
+                showToast(`Level deleted.`);
+            }
+        }
+
+        function renderSubCategoryManagerList() {
+            const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
+            const list = document.getElementById('subCatsList');
+            list.innerHTML = '';
+            if (!cat || !cat.subItems) return;
+
+            cat.subItems.forEach(sub => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item-custom';
+                li.innerHTML = `
+                    <span><strong style="color:var(--accent-orange);">${sub.id}</strong> - ${sub.title}</span>
+                    <button class="btn-danger" onclick="deleteSubCategory('${sub.id}')"><i class="fa-solid fa-trash"></i></button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function addNewSubCategory() {
+            const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
+            if (!cat) return;
+
+            const id = document.getElementById('newSubId').value.trim().toLowerCase();
+            const name = document.getElementById('newSubName').value.trim();
+
+            if (!id || !name) {
+                alert("Please enter session code and title!");
+                return;
+            }
+
+            if (cat.subItems.some(s => s.id === id)) {
+                alert("This session code already exists in this level!");
+                return;
+            }
+
+            cat.subItems.push({ id, title: name });
+            document.getElementById('newSubId').value = '';
+            document.getElementById('newSubName').value = '';
+            persistData();
+            selectCategory(currentCatId, id);
+            showToast(`Session added.`);
+        }
+
+        function deleteSubCategory(subId) {
+            const cat = appData.hierarchy.categories.find(c => c.id === currentCatId);
+            if (!cat) return;
+
+            if (confirm(`Are you sure you want to delete item (${subId})?`)) {
+                cat.subItems = cat.subItems.filter(s => s.id !== subId);
+                delete appData.content[`${currentCatId}.${subId}`];
+                persistData();
+                selectCategory(currentCatId);
+                showToast(`Session deleted.`);
+            }
+        }
+
+        function persistData() {
+            localStorage.setItem('roboplanet_hierarchy_compact', JSON.stringify(appData.hierarchy));
+            localStorage.setItem('roboplanet_content_compact', JSON.stringify(appData.content));
+        }
+
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "roboplanet_presentation_data.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Backup exported successfully!");
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.hierarchy && imported.content) {
+                        appData = imported;
+                        persistData();
+                        selectCategory(appData.hierarchy.categories[0].id);
+                        showToast("Data imported successfully!");
+                    } else {
+                        alert("Invalid JSON data format!");
+                    }
+                } catch(err) {
+                    alert("Error parsing JSON file!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+    </script>
+</body>
+</html>

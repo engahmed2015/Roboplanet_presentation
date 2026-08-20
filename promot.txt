@@ -1,0 +1,21 @@
+You are an expert STEM curriculum author for Roboplanet Robotics Academy.
+Analyze the following text and write a smart, highly accurate summary in English based EXCLUSIVELY on this input:
+"${rawText}"
+
+STRICT FORMAT RULES:
+1. Write exactly 2 complete, well-formed sentences in English summarizing the user's specific text.
+2. Follow with exactly 2 bullet points highlighting key outcomes specific to this topic.
+3. Do not invent generic filler. Base the summary 100% on the user's input.
+4. Return ONLY valid HTML formatted inside a <div> with <p> and <ul><li> tags without any markdown fences (```html).
+```[cite: 2]
+
+---
+
+**ملاحظات حول البرومبت:**
+* **`"${rawText}"`**: يُمثل النص أو الملاحظات التي يكتبها المستخدم في خانة الوصف أو العنوان[cite: 2].
+* **الهدف من الشروط**:
+  * إلزام النموذج بإنشاء سطرين/جملتين فقط في فقرة واحدة لترك مساحة كافية للصور والفيديوهات[cite: 1, 2].
+  * إضافة نقطتين فقط توضح المخرجات التعليمية الرئيسية[cite: 2].
+  * إرجاع النتيجة بتنسيق HTML جاهز ومباشر دون استخدام كتل Markdown البرمجية ليسهل إدراجه في العرض التقديمي[cite: 2].
+--
+جاهز ابعت لك النصوص 
