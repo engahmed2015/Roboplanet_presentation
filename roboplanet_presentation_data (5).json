@@ -1064,11 +1064,6 @@
           "type": "image",
           "src": "j3b.jpg",
           "title": ""
-        },
-        {
-          "type": "image",
-          "src": "j3bb.jpg",
-          "title": ""
         }
       ],
       "links": []
@@ -1081,11 +1076,6 @@
           "type": "image",
           "src": "j3b.jpg",
           "title": ""
-        },
-        {
-          "type": "image",
-          "src": "j3bb.jpg",
-          "title": ""
         }
       ],
       "links": []
@@ -1093,19 +1083,37 @@
     "j3.s6": {
       "title": "Crane project",
       "description": "<div>\n  <p>Transitioning from vehicle assembly to complex machinery, students design and build a functional three-way electric winch to transport objects between locations. Throughout this build, learners apply fundamental principles of static balance and weight distribution to maintain operational stability and prevent tipping.</p>\n  <ul>\n    <li>Constructing a motorized three-way electric winch system for controlled material handling.</li>\n    <li>Applying the physical laws of equilibrium and balance to ensure dynamic structural stability.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "j3cr2.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "j3.s7": {
       "title": "Crane project",
       "description": "<div>\n  <p>Transitioning from vehicle assembly to complex machinery, students design and build a functional three-way electric winch to transport objects between locations. Throughout this build, learners apply fundamental principles of static balance and weight distribution to maintain operational stability and prevent tipping.</p>\n  <ul>\n    <li>Constructing a motorized three-way electric winch system for controlled material handling.</li>\n    <li>Applying the physical laws of equilibrium and balance to ensure dynamic structural stability.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "j3cr2.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "j3.s8": {
       "title": "Crane project",
       "description": "<div>\n  <p>Transitioning from vehicle assembly to complex machinery, students design and build a functional three-way electric winch to transport objects between locations. Throughout this build, learners apply fundamental principles of static balance and weight distribution to maintain operational stability and prevent tipping.</p>\n  <ul>\n    <li>Constructing a motorized three-way electric winch system for controlled material handling.</li>\n    <li>Applying the physical laws of equilibrium and balance to ensure dynamic structural stability.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "j3cr2.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "j3.s9": {
@@ -1952,25 +1960,49 @@
     "m1.s5": {
       "title": "Line follwer project",
       "description": "<div>\n  <p>Students learn to design black-line-following robots and progressively solve increasingly complex paths, starting with simple straight lines and advancing to interrupted paths, T and X intersections, and branching tracks. The progression develops the robot’s ability to navigate from basic line following to more complex path configurations.</p>\n  <ul>\n    <li>Builds line-following skills progressively from straight and interrupted paths to T, X, and branching tracks.</li>\n    <li>Develops practical robot navigation through increasingly complex path challenges.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "Line.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "m1.s6": {
       "title": "Line follwer project",
       "description": "<div>\n  <p>Students learn to design black-line-following robots and progressively solve increasingly complex paths, starting with simple straight lines and advancing to interrupted paths, T and X intersections, and branching tracks. The progression develops the robot’s ability to navigate from basic line following to more complex path configurations.</p>\n  <ul>\n    <li>Builds line-following skills progressively from straight and interrupted paths to T, X, and branching tracks.</li>\n    <li>Develops practical robot navigation through increasingly complex path challenges.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "Line.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "m1.s7": {
       "title": "Line follwer project",
       "description": "<div>\n  <p>Students learn to design black-line-following robots and progressively solve increasingly complex paths, starting with simple straight lines and advancing to interrupted paths, T and X intersections, and branching tracks. The progression develops the robot’s ability to navigate from basic line following to more complex path configurations.</p>\n  <ul>\n    <li>Builds line-following skills progressively from straight and interrupted paths to T, X, and branching tracks.</li>\n    <li>Develops practical robot navigation through increasingly complex path challenges.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "Line.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "m1.s8": {
       "title": "Line follwer project",
       "description": "<div>\n  <p>Students learn to design black-line-following robots and progressively solve increasingly complex paths, starting with simple straight lines and advancing to interrupted paths, T and X intersections, and branching tracks. The progression develops the robot’s ability to navigate from basic line following to more complex path configurations.</p>\n  <ul>\n    <li>Builds line-following skills progressively from straight and interrupted paths to T, X, and branching tracks.</li>\n    <li>Develops practical robot navigation through increasingly complex path challenges.</li>\n  </ul>\n</div>",
-      "media": [],
+      "media": [
+        {
+          "type": "image",
+          "src": "Line.jpg",
+          "title": ""
+        }
+      ],
       "links": []
     },
     "m1.s9": {
