@@ -210,7 +210,7 @@
             font-weight: 800;
         }
 
-        /* Grouped Sidebar Cluster */
+        /* Grouped Sidebar Cluster (البوكس الأصفر المحيط بالدروس المتطابقة) */
         .session-group-cluster {
             border: 1.5px dashed rgba(255, 159, 28, 0.55);
             background: rgba(255, 159, 28, 0.04);
@@ -901,9 +901,7 @@
     </div>
 
     <script>
-        // رابط ملف الـ JSON المباشر على GitHub أو المسار المحلي
-        const GITHUB_JSON_URL = "roboplanet_presentation_data.json";
-
+        // تضمين البيانات بالكامل كوضع افتراضي فوري حتى بدون اتصال
         const defaultHierarchy = {
             categories: [
                 {
@@ -913,7 +911,9 @@
                     subItems: [
                         { id: "about", title: "About Roboplanet" },
                         { id: "speaker", title: "Speaker: Eng. Ahmed" },
-                        { id: "portfolio", title: "Company Track Record" }
+                        { id: "portfolio", title: "Company Track Record" },
+                        { id: "schools", title: "schools history" },
+                        { id: "competitions", title: "main competitions" }
                     ]
                 },
                 { id: "j1", title: "Level J1", icon: "fa-cubes", subItems: generateStandardSessions() },
@@ -935,23 +935,485 @@
             return list;
         }
 
+        // قاعدة البيانات الكاملة لجميع المراحل والدروس
         const defaultContentStore = {
             "roboplanet.about": {
                 title: "Roboplanet STEM & Robotics Academy",
-                description: `
-                    <div>
-                        <h4 style="color:#FF9F1C; margin-bottom:4px;"><i class="fa-solid fa-microchip"></i> Overview:</h4>
-                        <p>We deliver an engaging hands-on STEM experience bridging robotics, coding, and AI fundamentals.<br>Students build, program, and iterate real-world smart robotic systems through project-based teamwork.</p>
-                    </div>
-                `,
+                description: `<div>\n  <p>We provide a unique learning experience that combines hands-on and in-depth learning with the fundamentals of science and advanced technology. Our approach also integrates play-based learning to make education engaging and enjoyable.</p>\n  <ul>\n    <li>Combines practical, in-depth learning with scientific fundamentals and advanced technology.</li>\n    <li>Uses play-based learning and fun to create an engaging educational experience.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "intro.jpg", title: "different methodology" }],
+                links: []
+            },
+            "roboplanet.speaker": {
+                title: "Meet The Speaker - Eng. Ahmed Elsayed",
+                description: `<div>\n  <p>Ahmed Elsayed, founder of Roboplanet, holds a Master’s degree in Linear Control from Alexandria University and is described as a leading figure in robotics in Egypt and the Arab world. He authored the first book for teaching robotics to children, created the first robotics trainer training program in Egypt, and is involved in the Arab Robotics Federation initiative with academies and companies in Egypt and the region.</p>\n  <ul>\n    <li>Authored the first book for teaching robotics to children and created Egypt’s first robotics trainer training program.</li>\n    <li>Contributes to the Arab Robotics Federation initiative involving academies and companies across Egypt and the region.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "engahmed.jpg", title: "Eng.Ahmed Elsayed" }],
+                links: []
+            },
+            "roboplanet.portfolio": {
+                title: "Track Record & School Partnerships",
+                description: `<div>\n  <p>Our journey has been defined by direct interaction with students, beginning with educational events and progressing to the publication of the first book for teaching programming to children in the Arab world. We then launched a high-quality, professional-level course for children and expanded our educational activities through workshops for university students and teachers across the country.</p>\n  <ul>\n    <li>Developed and published the first programming education book for children in the Arab world.</li>\n    <li>Expanded from children’s education to professional-quality courses and workshops for university students and teachers nationwide.</li>\n  </ul>\n</div>`,
                 media: [
-                    { type: "image", src: "480180524_963685015906078_498895626263367070_n.jpg", title: "Roboplanet Academy Mascot Logo" }
+                    { type: "image", src: "2019.jpg", title: "start point" },
+                    { type: "image", src: "book.jpg", title: "1st book" },
+                    { type: "image", src: "course.jpg", title: "1st TOT course" },
+                    { type: "image", src: "tot.jpg", title: "workshops" },
+                    { type: "image", src: "fuc.jpg", title: "" },
+                    { type: "image", src: "comp2.jpg", title: "" },
+                    { type: "image", src: "competition.jpg", title: "" },
+                    { type: "image", src: "arab.jpg", title: "" }
                 ],
-                links: [
-                    { url: "https://roboplanet.org", title: "Visit Academy Portal" }
-                ]
+                links: []
+            },
+            "roboplanet.schools": {
+                title: "schools history",
+                description: `<div>\n  <p>Our experience with schools spans seven years of continuous success and growth across more than one governorate and a diverse range of school types. This breadth of experience demonstrates the program’s ability to succeed on a wide scale.</p>\n  <ul>\n    <li>Seven years of continuous success and growth in school programs.</li>\n    <li>Demonstrated scalability across multiple governorates and diverse school types.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "st0.jpg", title: "" },
+                    { type: "image", src: "st3.jpg", title: "" },
+                    { type: "image", src: "st1.jpg", title: "" },
+                    { type: "image", src: "st5.jpg", title: "" },
+                    { type: "image", src: "st6.jpg", title: "" },
+                    { type: "image", src: "st7.jpg", title: "" },
+                    { type: "image", src: "st8.jpg", title: "" },
+                    { type: "image", src: "st4.jpg", title: "" }
+                ],
+                links: []
+            },
+            "roboplanet.competitions": {
+                title: "2026 competitions",
+                description: `<div>\n  <p>Roboplanet has participated in numerous robotics competitions and achieved advanced rankings, including first place at the Alexandria level in the schools competition with Aramah School and first place at the regional level in the COP competition held alongside the World Climate Conference. This year, Roboplanet also won the Egyptian Open Robotics Championship and qualified for the Arab Championship.</p>\n  <ul>\n    <li>Achieved first-place rankings at the Alexandria and regional levels in major competitions.</li>\n    <li>Won the Egyptian Open Robotics Championship and qualified for the Arab Championship.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "c1.jpg", title: "" },
+                    { type: "image", src: "c2.jpg", title: "" },
+                    { type: "image", src: "c3.jpg", title: "" },
+                    { type: "image", src: "c4.jpg", title: "" },
+                    { type: "image", src: "c5.jpg", title: "" },
+                    { type: "image", src: "c6.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j1.objectives": {
+                title: "Level J1: Learning Objectives & Outcomes",
+                description: `<div>\n  <p>Junior 1 is a crucial stage for children experiencing school for the first time, designed to make their early learning experience exciting and engaging. The stage encourages children to discover the world around them through practical experiences, projects, and challenges.</p>\n  <ul>\n    <li>Creates an exciting and challenge-based introduction to school.</li>\n    <li>Develops discovery through hands-on experiences and practical projects.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j1.jpg", title: "" }],
+                links: []
+            },
+            "j1.s1": {
+                title: "Magnetic maze",
+                description: `<div>\n  <p>In the first two lessons, students learn assembly and gluing skills alongside the concept of magnetic forces through an engaging magnetic maze project. Each student creates their own maze and then uses a magnet to move a piece through it and solve the challenge.</p>\n  <ul>\n    <li>Develops practical assembly and gluing skills while introducing magnetic forces.</li>\n    <li>Applies learning through a student-created magnetic maze and hands-on problem solving.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "jm.jpg", title: "" }],
+                links: []
+            },
+            "j1.s3": {
+                title: "Project 1: electrical circuit connection",
+                description: `<div>\n  <p>In the third, fourth, and fifth lessons, students are introduced to the fundamentals of electrical circuits and electrical connections. The lessons emphasize learning these concepts in a safe, age-appropriate environment designed for children.</p>\n  <ul>\n    <li>Introduces the basics of electrical circuits and electrical connections.</li>\n    <li>Provides hands-on electrical learning within a safe, child-appropriate environment.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "je.jpg", title: "" }],
+                links: [{ url: "project1_simulator.html", title: "Launch Interactive Simulator" }]
+            },
+            "j1.s6": {
+                title: "Cartoon Mask",
+                description: `<div>\n  <p>The first application of electrical circuits is a glowing mask featuring a famous cartoon character, giving students a practical way to apply what they have learned. The project turns electrical concepts into a tangible creation that students can take home.</p>\n  <ul>\n    <li>Applies electrical circuit concepts through a creative glowing-mask project.</li>\n    <li>Produces a tangible student-made project that can be taken home.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "jmsk.jpg", title: "" }],
+                links: []
+            },
+            "j1.s8": {
+                title: "power generation",
+                description: `<div>\n  <p>After learning how to use electricity safely, students explore where electricity comes from and how it is generated. They also learn how electricity is obtained as part of their broader understanding of electrical energy.</p>\n  <ul>\n    <li>Introduces the sources and generation of electricity.</li>\n    <li>Connects safe electricity use with understanding how electrical energy is obtained.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "jg.jpg", title: "" }],
+                links: []
+            },
+            "j1.s9": {
+                title: "mini electrical boat",
+                description: `<div>\n  <p>After mastering disassembly, assembly, and electricity, students build on their understanding of water turbines by exploring the contrasting application of a water boat. Through this project, they learn key principles of propulsion and buoyancy while developing paper cutting and folding skills.</p>\n  <ul>\n    <li>Applies concepts of propulsion and buoyancy through a water-boat project.</li>\n    <li>Develops practical paper cutting and folding skills alongside previously learned assembly and electricity principles.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "jb.jpg", title: "" },
+                    { type: "image", src: "jb2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j1.s11": {
+                title: "coding games",
+                description: `<div>\n  <p>At the end of the term, students transition from the world of hardware to software simulation by creating simple educational games. Through these games, children are introduced to programming in an engaging and practical way.</p>\n  <ul>\n    <li>Transitions learning from physical hardware projects to software simulation.</li>\n    <li>Introduces programming through the creation of simple educational games.</li>\n  </ul>\n</div>`,
+                media: [],
+                links: [{ url: "kids code.html", title: "kids code.html" }]
+            },
+            "j2.objectives": {
+                title: "objectives",
+                description: `<div>\n  <p>In the second stage, students build on their broader scientific background through projects designed to match their developing level. They explore deeper engineering concepts including potential energy and motion, practical series and parallel electrical circuits, traffic lights and switches, and projection and shadows.</p>\n  <ul>\n    <li>Introduces deeper engineering concepts such as potential energy, motion, and practical electrical circuits.</li>\n    <li>Applies learning through projects involving series and parallel circuits, traffic lights, switches, projection, and shadows.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j2o.jpg", title: "" }],
+                links: []
+            },
+            "j2.s1": {
+                title: "The Little Catapult Project",
+                description: "The Small Catapult Project: In this project, we learn how to make a small wooden catapult to launch a piece of paper, with the ability to control the angle and force of launch, and to practically study the effects of potential energy and motion.",
+                media: [{ type: "image", src: "j2c.jpg", title: "" }],
+                links: []
+            },
+            "j2.s3": {
+                title: "electrical circuit basics",
+                description: `<div>\n  <p>The second, third, and fourth lessons focus on electrical circuits and introduce students to more advanced components and applications. Students work with geared motors, operate multiple components in parallel, use electrical switches, and learn to work with lithium batteries.</p>\n  <ul>\n    <li>Develops practical skills with geared motors, parallel component operation, and electrical switches.</li>\n    <li>Introduces students to working with lithium batteries as part of more advanced circuit applications.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j2e.jpg", title: "" }],
+                links: []
+            },
+            "j2.s6": {
+                title: "traffic light project",
+                description: `<div>\n  <p>In this project, students build a switched traffic light system consisting of three bulbs, each controlled by its own switch. The system also includes a general switch that controls the entire project.</p>\n  <ul>\n    <li>Applies electrical circuit concepts through a three-bulb traffic light system.</li>\n    <li>Develops practical understanding of individual and general switches in one project.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j2t.jpg", title: "" }],
+                links: []
+            },
+            "j2.s7": {
+                title: "Walking Robots",
+                description: `<div>\n  <p>Students move to a more advanced stage by using gear motors in practical, real-world projects. These projects include building robots and battery-powered cars.</p>\n  <ul>\n    <li>Introduces gear motors through practical engineering applications.</li>\n    <li>Applies motor concepts in robot and battery-powered car projects.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j2w.jpg", title: "" },
+                    { type: "image", src: "j2w2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j2.s10": {
+                title: "projection project",
+                description: `<div>\n  <p>In this project, students practically explore the principles of lenses and shadows and learn how adding lenses affects their behavior and applications in everyday life. They also develop an understanding of projection, magnification, and reduction through hands-on learning.</p>\n  <ul>\n    <li>Explores lenses, shadows, projection, magnification, and reduction through practical activities.</li>\n    <li>Connects the effects and applications of lenses to real-life uses.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j2p.jpg", title: "" }],
+                links: []
+            },
+            "j3.objectives": {
+                title: "j3 overview",
+                description: `<div>\n  <p>In the third grade, students reach the highest level of awareness within the foundational stage, with projects that progressively increase in difficulty and become more closely connected to real-world applications. The focus is on building larger-scale projects while developing teamwork and creative thinking within a team.</p>\n  <ul>\n    <li>Progressively introduces more challenging, real-world-oriented projects.</li>\n    <li>Develops teamwork and creative thinking through large-scale group projects.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j3.jpg", title: "" }],
+                links: []
+            },
+            "j3.s1": {
+                title: "RC wired car",
+                description: `<div>\n  <p>Students build a remote-controlled car powered and maneuvered through two dedicated control switches. Through this project, learners explore fundamental electrical concepts by implementing both series and parallel circuit configurations.</p>\n  <ul>\n    <li>Understanding the principles and practical assembly of series and parallel connections.</li>\n    <li>Mastering the integration and use of dual switches to control mechanical movement.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j3c.jpg", title: "" }],
+                links: []
+            },
+            "j3.s4": {
+                title: "Big car",
+                description: `<div>\n  <p>Following the completion of the small car project, students advance to constructing a full-scale electric vehicle. This hands-on challenge empowers learners to fully assemble the mechanical and electrical systems and personally drive the finished car.</p>\n  <ul>\n    <li>Assembling a real, large-scale drivable electric vehicle from the ground up.</li>\n    <li>Applying foundational engineering and electrical knowledge to direct, personal vehicle operation.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j3b.jpg", title: "" },
+                    { type: "image", src: "j3bb.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j3.s6": {
+                title: "Crane project",
+                description: `<div>\n  <p>Transitioning from vehicle assembly to complex machinery, students design and build a functional three-way electric winch to transport objects between locations. Throughout this build, learners apply fundamental principles of static balance and weight distribution to maintain operational stability and prevent tipping.</p>\n  <ul>\n    <li>Constructing a motorized three-way electric winch system for controlled material handling.</li>\n    <li>Applying the physical laws of equilibrium and balance to ensure dynamic structural stability.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j3cr.jpg", title: "" },
+                    { type: "image", src: "j3cr2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j3.s9": {
+                title: "vehicle with crane",
+                description: `<div>\n  <p>Building on previous vehicle and crane designs, students advance to developing multifunctional utility vehicles equipped for diverse operational demands. This project integrates motorized driving mechanisms, lifting crane systems, fluid spraying, and specialized firefighting capabilities into a single cohesive platform.</p>\n  <ul>\n    <li>Integrating multi-mechanism functionality combining chassis locomotion, crane lifting, and active spraying systems.</li>\n    <li>Designing specialized actuation controls tailored for simulated firefighting and heavy-duty tasks.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j3d.jpg", title: "" }],
+                links: []
+            },
+            "j3.s11": {
+                title: "conveyor",
+                description: `<div>\n  <p>The term concludes with an industrial conveyor system project, exposing students to a foundational technology essential across modern manufacturing and processing facilities. Learners acquire end-to-end engineering skills by designing, physically assembling mechanical parts, and programming dynamic motion control for the belt assembly.</p>\n  <ul>\n    <li>Designing and assembling mechanical components to build an authentic industrial conveyor system.</li>\n    <li>Implementing motorized motion control to regulate the speed and transport direction of materials.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "conv1.jpg", title: "" },
+                    { type: "image", src: "conv2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j4.objectives": {
+                title: "objective",
+                description: `<div>\n  <p>In the fourth stage, students combine the fundamentals of programming and electricity to build integrated technological projects that simulate real-life applications. These projects include smart home control, smart gates, fire suppression and fire systems, alarm devices, and technologies designed to assist the elderly.</p>\n  <ul>\n    <li>Integrates programming and electrical concepts in complete technological projects.</li>\n    <li>Applies learning to real-world systems such as smart homes, fire systems, alarms, and elderly assistance.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j4.jpg", title: "" }],
+                links: []
+            },
+            "j4.s1": {
+                title: "automation concept",
+                description: `<div>\n  <p>In the first stage, students learn about the different sensors used in smart homes, how they work, and the programming concepts of conditions, loops, and repetition. They also explore practical concepts such as calibration, setpoints, and testing.</p>\n  <ul>\n    <li>Introduces smart-home sensors and core programming concepts including conditions, loops, and repetition.</li>\n    <li>Develops practical understanding of calibration, setpoints, and testing.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j4tall.jpg", title: "" },
+                    { type: "image", src: "j4tall2.jpg", title: "" }
+                ],
+                links: [{ url: "smart home 2.html", title: "smart home 2.html" }]
+            },
+            "j4.s3": {
+                title: "Arduino basics : digital outputs",
+                description: `<div>\n  <p>Students begin by learning Arduino digital outputs, iterative loops, timing, and time intervals through practical programming projects. The projects include traffic lights, dancing lights, and a piano that plays the musical scale.</p>\n  <ul>\n    <li>Introduces Arduino digital outputs, loops, timing, and time intervals.</li>\n    <li>Applies these concepts through traffic lights, dancing lights, and a musical piano project.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j4l.jpg", title: "" },
+                    { type: "image", src: "j4led.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j4.s6": {
+                title: "coding with feedback and sensors",
+                description: `<div>\n  <p>In this stage, students work with sensors and independently create the code needed to control them. They use ultrasonic and digital sensors such as flame and IR sensors, as well as analog sensors for light, smoke, and sound.</p>\n  <ul>\n    <li>Develops independent programming skills for controlling different sensors.</li>\n    <li>Introduces ultrasonic, digital, and analog sensors through practical applications.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j40.jpg", title: "" },
+                    { type: "image", src: "j41.jpg", title: "" },
+                    { type: "image", src: "j42.jpg", title: "" },
+                    { type: "image", src: "j44.jpg", title: "" },
+                    { type: "image", src: "j45.jpg", title: "" },
+                    { type: "image", src: "j46.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j4.s9": {
+                title: "Different outputs",
+                description: `<div>\n  <p>In this stage, students learn about different actuators used in robotics, including speakers, water pumps, motors for opening gates, and relays. The stage introduces how these actuators can be used to perform physical actions in robotic and technological systems.</p>\n  <ul>\n    <li>Introduces key robotic actuators such as speakers, water pumps, gate motors, and relays.</li>\n    <li>Connects actuators to practical robotic and technological applications.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j4s.jpg", title: "" },
+                    { type: "image", src: "j4sss.jpg", title: "" },
+                    { type: "image", src: "j4s2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j4.s12": {
+                title: "graduation project",
+                description: `<div>\n  <p>By the end of the course, students build a graduation project with a practical application for a home, farm, or smart device designed to improve daily life. The project integrates the sensors, motors, pumps, lights, and speakers that students studied throughout the course.</p>\n  <ul>\n    <li>Applies the course concepts in a practical graduation project focused on improving life.</li>\n    <li>Integrates the sensors, motors, pumps, lights, and speakers learned throughout the course.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j444.jpg", title: "" }],
+                links: []
+            },
+            "j5.objectives": {
+                title: "objective",
+                description: `<div>\n  <p>In the fifth stage, students learn to build interactive mobile robots while developing programming fundamentals, motor control, and motor driver skills. They program mobile robots designed to operate on land or in water and robots equipped with pumps to perform practical missions such as firefighting, rescue, lifting, and transportation.</p>\n  <ul>\n    <li>Develops programming, motor control, and motor driver skills through interactive mobile robots.</li>\n    <li>Applies robotics to practical missions including firefighting, rescue, lifting, transportation, and operation on land or in water.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j5.jpg", title: "" }],
+                links: []
+            },
+            "j5.s1": {
+                title: "introduction to arduino",
+                description: `<div>\n  <p>Students begin by learning how to work with the Arduino board, connect it to a computer, and establish its connection with the robot. This provides the foundation for programming and controlling the robot.</p>\n  <ul>\n    <li>Introduces students to the Arduino board and its connection to a computer.</li>\n    <li>Establishes the connection between the Arduino and the robot as a foundation for robot control.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j5intro.jpg", title: "" }],
+                links: []
+            },
+            "j5.s3": {
+                title: "Motor drivers and direction control",
+                description: `<div>\n  <p>After mastering the Arduino fundamentals, students learn how to connect motor drivers and control motor direction and speed. They also explore important concepts related to PWM and duty cycle as part of practical motor control.</p>\n  <ul>\n    <li>Develops practical skills in connecting motor drivers and controlling motor direction and speed.</li>\n    <li>Introduces PWM and duty cycle concepts through motor-control applications.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "driver.jpg", title: "" },
+                    { type: "image", src: "driver2.jpg", title: "" },
+                    { type: "image", src: "j5d.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j5.s5": {
+                title: "Feedforward Robot",
+                description: `<div>\n  <p>After learning to control motor drivers, speed, and direction, students build a mobile Feedforward Robot that operates without active steering. They program and adjust its path, speed, and angles so that the robot can travel a specified distance.</p>\n  <ul>\n    <li>Applies motor speed, direction, path, and angle control in a mobile robot.</li>\n    <li>Develops the ability to program a robot to follow a predetermined path and achieve a specified distance.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j5c1.jpg", title: "" },
+                    { type: "image", src: "j5c.jpg", title: "" },
+                    { type: "image", src: "j5c2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j5.s7": {
+                title: "RC car wireless control",
+                description: `<div>\n  <p>In this stage, students explore remote communication from both the electromagnetic-wave and programming perspectives. They apply these concepts through Bluetooth and serial communication as a direct practical application.</p>\n  <ul>\n    <li>Introduces remote communication through electromagnetic waves and programming concepts.</li>\n    <li>Applies communication principles using Bluetooth and serial communication.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "j5b.jpg", title: "" },
+                    { type: "image", src: "j5b2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j5.s9": {
+                title: "App: soccer robot",
+                description: `<div>\n  <p>As a final application of the concepts studied throughout the course, students will build soccer robots. They will then participate in a competition using the robots they have created.</p>\n  <ul>\n    <li>Applies the skills and concepts learned throughout the course in a complete robotics project.</li>\n    <li>Provides a practical competition where students use their soccer robots.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "foot.jpg", title: "" },
+                    { type: "image", src: "foot2.jpg", title: "" },
+                    { type: "image", src: "foot3.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j5.s11": {
+                title: "App2: RC boat",
+                description: `<div>\n  <p>The second application is building remote-controlled boats, where students apply the same principles used in soccer robots while extending them to water-based systems. They also learn key concepts of buoyancy, propulsion, and mechanical control.</p>\n  <ul>\n    <li>Applies remote-control principles to the design and operation of boats.</li>\n    <li>Introduces buoyancy, propulsion, and mechanical control through a practical water-based project.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "sh2.jpg", title: "" },
+                    { type: "image", src: "sh3.jpg", title: "" },
+                    { type: "image", src: "sh4.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j6.objectives": {
+                title: "objectives",
+                description: `<div>\n  <p>In this stage, students are prepared to participate in established robotics challenges such as line-following and Sumo competitions. Preparation focuses on Arduino fundamentals, electrical actuators, different sensors, and the development of algorithms required for these challenges.</p>\n  <ul>\n    <li>Prepares students for line-following and Sumo robotics competitions.</li>\n    <li>Integrates Arduino, electrical actuators, sensors, and algorithm development for competition challenges.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j6.jpg", title: "" }],
+                links: []
+            },
+            "j6.s1": {
+                title: "basics of automation",
+                description: `<div>\n  <p>Students begin by learning the fundamentals of moving robots on a horizontal surface. This requires an integrated understanding of the electrical, programming, and mechanical principles involved in robot movement.</p>\n  <ul>\n    <li>Introduces the fundamental principles of horizontal robot movement.</li>\n    <li>Integrates electrical, programming, and mechanical knowledge to control robot motion.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j66.jpg", title: "" }],
+                links: []
+            },
+            "j6.s4": {
+                title: "ultra sonic sensor and car control",
+                description: `<div>\n  <p>Students learn how to build a robot that detects its surrounding environment using an ultrasonic sensor. They also develop a simple algorithm that enables the robot to push any target out of its designated area.</p>\n  <ul>\n    <li>Uses ultrasonic sensing to help a robot detect its surrounding environment.</li>\n    <li>Develops a simple algorithm for pushing targets outside a defined area.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "book.jpg", title: "" }],
+                links: []
+            },
+            "j6.s6": {
+                title: "SumoRobot project",
+                description: `<div>\n  <p>Students develop the project into a real Sumo robot capable of detecting an opponent, pushing it, and forcing it out of its designated area. Alongside the programming and sensing aspects, they learn the basics of mechanical design and the key criteria for selecting suitable motors and chassis.</p>\n  <ul>\n    <li>Develops a Sumo robot capable of opponent detection, pushing, and area control.</li>\n    <li>Introduces mechanical design fundamentals and criteria for selecting motors and chassis.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "sumo.jpg", title: "" },
+                    { type: "image", src: "sum2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "j6.s10": {
+                title: "Maze solver",
+                description: `<div>\n  <p>In the final stage of the term, students train the robot to perform the opposite task: solving mazes instead of pushing objects away. The robot learns to avoid obstacles, developing skills essential for programming and understanding the fundamentals of logical algorithms.</p>\n  <ul>\n    <li>Develops autonomous maze-solving and obstacle-avoidance skills.</li>\n    <li>Strengthens programming abilities and introduces the fundamentals of logical algorithms.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "ob1.jpg", title: "" },
+                    { type: "image", src: "ob2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "m1.objectives": {
+                title: "objectives",
+                description: `<div>\n  <p>In this stage, students are prepared to participate in local and regional robotics competitions, including maze-solving and ball-collection challenges for autonomous robots. These competitions require a deep understanding of algorithms and feedback control.</p>\n  <ul>\n    <li>Prepares students for local and regional autonomous robotics competitions.</li>\n    <li>Develops advanced skills in algorithms and feedback control through maze-solving and ball-collection challenges.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "m1.jpg", title: "" }],
+                links: []
+            },
+            "m1.s1": {
+                title: "basics of automation",
+                description: `<div>\n  <p>Students begin by learning the fundamentals of moving robots on a horizontal surface. This requires an integrated understanding of the electrical, programming, and mechanical principles involved in robot movement.</p>\n  <ul>\n    <li>Introduces the fundamental principles of horizontal robot movement.</li>\n    <li>Integrates electrical, programming, and mechanical knowledge to control robot motion.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "j66.jpg", title: "" }],
+                links: []
+            },
+            "m1.s3": {
+                title: "IR sensor concept",
+                description: `<div>\n  <p>Students learn how infrared sensors work and how they distinguish between black and white surfaces. This concept forms the foundation for building black-line tracking projects.</p>\n  <ul>\n    <li>Introduces the operation of infrared sensors and their ability to distinguish black from white.</li>\n    <li>Applies this principle to the development of black-line following projects.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "ir.jpg", title: "" }],
+                links: []
+            },
+            "m1.s5": {
+                title: "Line follwer project",
+                description: `<div>\n  <p>Students learn to design black-line-following robots and progressively solve increasingly complex paths, starting with simple straight lines and advancing to interrupted paths, T and X intersections, and branching tracks. The progression develops the robot’s ability to navigate from basic line following to more complex path configurations.</p>\n  <ul>\n    <li>Builds line-following skills progressively from straight and interrupted paths to T, X, and branching tracks.</li>\n    <li>Develops practical robot navigation through increasingly complex path challenges.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "line.jpg", title: "" }],
+                links: []
+            },
+            "m1.s9": {
+                title: "Ball collector project",
+                description: `<div>\n  <p>The next stage prepares students for a second type of robotics challenge: ball-collection competitions, where the robot must control a specified number of balls, sort them, and collect them in designated locations. Training includes multiple creative ideas and solutions, along with the study of precise engineering mechanisms.</p>\n  <ul>\n    <li>Develops autonomous robot skills for controlling, sorting, and collecting balls into designated locations.</li>\n    <li>Introduces creative engineering solutions and precise mechanical mechanisms for complex robotics challenges.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "ball1.jpg", title: "" },
+                    { type: "image", src: "ball2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "m2.objectives": {
+                title: "objectives",
+                description: `<div>\n  <p>The next stage introduces students to the principles of the Internet of Things and remote robot control through local and global networks. Students also explore communication between multiple robots to accomplish a specific task.</p>\n  <ul>\n    <li>Introduces IoT concepts and remote robot control over local and global networks.</li>\n    <li>Develops multi-robot communication for coordinated task execution.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "iot.jpg", title: "" }],
+                links: []
+            },
+            "m2.s1": {
+                title: "HTML intro",
+                description: `<div>\n  <p>Students learn the fundamentals of HTML, including how to structure web pages and use the most important HTML tags. They also explore the differences between these tags and their respective roles in building web pages.</p>\n  <ul>\n    <li>Introduces HTML concepts and the structure of web pages.</li>\n    <li>Develops understanding of key HTML tags and the differences between their roles.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "html.jpg", title: "" }],
+                links: []
+            },
+            "m2.s2": {
+                title: "java script basics",
+                description: `<div>\n  <p>Students learn the fundamentals of JavaScript, including its key functions and their uses. They also explore the concept of the Fetch API for communicating with external resources.</p>\n  <ul>\n    <li>Introduces JavaScript fundamentals and important functions.</li>\n    <li>Develops an understanding of the Fetch API and its role in communication with external resources.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "java.jpg", title: "" }],
+                links: []
+            },
+            "m2.s4": {
+                title: "arduino c++ & esp",
+                description: `<div>\n  <p>Students learn to program using Arduino C++ and work with ESP boards. This stage develops their ability to write code for and interact with ESP-based hardware.</p>\n  <ul>\n    <li>Introduces Arduino C++ programming.</li>\n    <li>Develops practical skills in working with ESP boards.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "c++.jpg", title: "" }],
+                links: []
+            },
+            "m2.s7": {
+                title: "local server project ( smart Vehicle)",
+                description: `<div>\n  <p>In the local server project, students apply their previous learning to build a smart vehicle with secure and continuous communication between the robot and a computer or mobile device over a local Wi-Fi network. The project also equips the robot with a camera for monitoring.</p>\n  <ul>\n    <li>Integrates programming, networking, and robotics concepts into a Wi-Fi-controlled smart vehicle.</li>\n    <li>Implements continuous communication and camera-based monitoring from a computer or mobile device.</li>\n  </ul>\n</div>`,
+                media: [
+                    { type: "image", src: "sph.jpg", title: "" },
+                    { type: "image", src: "phy2.jpg", title: "" }
+                ],
+                links: []
+            },
+            "m2.s10": {
+                title: "Data base introduction",
+                description: `<div>\n  <p>Students are introduced to the fundamentals of databases, their uses, and their role in storing and managing data. The stage includes an example of Google Realtime Database to demonstrate database applications.</p>\n  <ul>\n    <li>Introduces the purpose and basic uses of databases.</li>\n    <li>Applies the concept through Google Realtime Database as a practical example.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "data.jpg", title: "" }],
+                links: []
+            },
+            "m2.s11": {
+                title: "control Robots through internet",
+                description: `<div>\n  <p>Students use Google databases to control robots remotely and explore how online connectivity can enable robots to perform coordinated tasks. The project demonstrates how multiple robots can participate in a shared mission through the internet.</p>\n  <ul>\n    <li>Applies Google databases to remote robot control over the internet.</li>\n    <li>Develops the ability to coordinate multiple robots for a shared online task.</li>\n  </ul>\n</div>`,
+                media: [{ type: "image", src: "iot2.png", title: "" }],
+                links: [{ url: "https://drive.google.com/file/d/1v5Jgu9Ap9c4FAo4DbuJ3CiuF3H3iXvmG/view?usp=drive_link", title: "Project Demo Link" }]
             }
         };
+
+        // ربط الجلسات المتطابقة في المحتوى تلقائياً
+        defaultContentStore["j1.s2"] = defaultContentStore["j1.s1"];
+        defaultContentStore["j1.s4"] = defaultContentStore["j1.s3"];
+        defaultContentStore["j1.s5"] = defaultContentStore["j1.s3"];
+        defaultContentStore["j1.s7"] = defaultContentStore["j1.s6"];
+        defaultContentStore["j1.s10"] = defaultContentStore["j1.s9"];
+        defaultContentStore["j1.s12"] = defaultContentStore["j1.s11"];
+
+        defaultContentStore["j2.s2"] = defaultContentStore["j2.s1"];
+        defaultContentStore["j2.s4"] = defaultContentStore["j2.s3"];
+        defaultContentStore["j2.s5"] = defaultContentStore["j2.s3"];
+        defaultContentStore["j2.s8"] = defaultContentStore["j2.s7"];
+        defaultContentStore["j2.s9"] = defaultContentStore["j2.s7"];
+        defaultContentStore["j2.s11"] = defaultContentStore["j2.s10"];
+        defaultContentStore["j2.s12"] = defaultContentStore["j2.s10"];
+
+        defaultContentStore["j3.s2"] = defaultContentStore["j3.s1"];
+        defaultContentStore["j3.s3"] = defaultContentStore["j3.s1"];
+        defaultContentStore["j3.s5"] = defaultContentStore["j3.s4"];
+        defaultContentStore["j3.s7"] = defaultContentStore["j3.s6"];
+        defaultContentStore["j3.s8"] = defaultContentStore["j3.s6"];
+        defaultContentStore["j3.s10"] = defaultContentStore["j3.s9"];
+        defaultContentStore["j3.s12"] = defaultContentStore["j3.s11"];
+
+        defaultContentStore["j4.s2"] = defaultContentStore["j4.s1"];
+        defaultContentStore["j4.s4"] = defaultContentStore["j4.s3"];
+        defaultContentStore["j4.s5"] = defaultContentStore["j4.s3"];
+        defaultContentStore["j4.s7"] = defaultContentStore["j4.s6"];
+        defaultContentStore["j4.s8"] = defaultContentStore["j4.s6"];
+        defaultContentStore["j4.s10"] = defaultContentStore["j4.s9"];
+        defaultContentStore["j4.s11"] = defaultContentStore["j4.s9"];
+
+        defaultContentStore["j5.s2"] = defaultContentStore["j5.s1"];
+        defaultContentStore["j5.s4"] = defaultContentStore["j5.s3"];
+        defaultContentStore["j5.s6"] = defaultContentStore["j5.s5"];
+        defaultContentStore["j5.s8"] = defaultContentStore["j5.s7"];
+        defaultContentStore["j5.s10"] = defaultContentStore["j5.s9"];
+        defaultContentStore["j5.s12"] = defaultContentStore["j5.s11"];
+
+        defaultContentStore["j6.s2"] = defaultContentStore["j6.s1"];
+        defaultContentStore["j6.s3"] = defaultContentStore["j6.s1"];
+        defaultContentStore["j6.s5"] = defaultContentStore["j6.s4"];
+        defaultContentStore["j6.s7"] = defaultContentStore["j6.s6"];
+        defaultContentStore["j6.s8"] = defaultContentStore["j6.s6"];
+        defaultContentStore["j6.s9"] = defaultContentStore["j6.s6"];
+        defaultContentStore["j6.s11"] = defaultContentStore["j6.s10"];
+        defaultContentStore["j6.s12"] = defaultContentStore["j6.s10"];
+
+        defaultContentStore["m1.s2"] = defaultContentStore["m1.s1"];
+        defaultContentStore["m1.s4"] = defaultContentStore["m1.s3"];
+        defaultContentStore["m1.s6"] = defaultContentStore["m1.s5"];
+        defaultContentStore["m1.s7"] = defaultContentStore["m1.s5"];
+        defaultContentStore["m1.s8"] = defaultContentStore["m1.s5"];
+        defaultContentStore["m1.s10"] = defaultContentStore["m1.s9"];
+        defaultContentStore["m1.s11"] = defaultContentStore["m1.s9"];
+        defaultContentStore["m1.s12"] = defaultContentStore["m1.s9"];
+
+        defaultContentStore["m2.s3"] = defaultContentStore["m2.s2"];
+        defaultContentStore["m2.s5"] = defaultContentStore["m2.s4"];
+        defaultContentStore["m2.s6"] = defaultContentStore["m2.s4"];
+        defaultContentStore["m2.s8"] = defaultContentStore["m2.s7"];
+        defaultContentStore["m2.s9"] = defaultContentStore["m2.s7"];
+        defaultContentStore["m2.s12"] = defaultContentStore["m2.s11"];
 
         let appData = {
             hierarchy: JSON.parse(localStorage.getItem('roboplanet_hierarchy_compact')) || defaultHierarchy,
@@ -964,29 +1426,37 @@
         let currentCarouselIndex = 0;
 
         window.addEventListener('DOMContentLoaded', async () => {
-            // جلب ملف الـ JSON تلقائياً وتحديث البيانات
-            await autoFetchGitHubJSON();
             renderPrimarySidebar();
             selectCategory(currentCatId, currentSubId);
             applyModeStyles();
             setupKeyboardNavigation();
             setupFullscreenListener();
+
+            // فحص وجلب التحديثات الجديدة من GitHub إذا وجدت
+            await autoLoadJsonData();
         });
 
-        /* --- Auto-load JSON from GitHub / Server --- */
-        async function autoFetchGitHubJSON() {
-            try {
-                const response = await fetch(GITHUB_JSON_URL, { cache: "no-store" });
-                if (response.ok) {
-                    const fetchedData = await response.json();
-                    if (fetchedData && fetchedData.hierarchy && fetchedData.content) {
-                        appData = fetchedData;
-                        persistData();
-                        showToast("Loaded latest data automatically!");
+        async function autoLoadJsonData() {
+            const possibleFiles = [
+                'roboplanet_presentation_data (5).json',
+                'roboplanet_presentation_data.json'
+            ];
+
+            for (const file of possibleFiles) {
+                try {
+                    const res = await fetch(encodeURI(file) + '?t=' + new Date().getTime());
+                    if (res.ok) {
+                        const imported = await res.json();
+                        if (imported && imported.hierarchy && imported.content) {
+                            appData = imported;
+                            persistData();
+                            renderPrimarySidebar();
+                            selectCategory(appData.hierarchy.categories[0].id);
+                            console.log('Successfully auto-loaded data from:', file);
+                            break;
+                        }
                     }
-                }
-            } catch (err) {
-                console.warn("Could not auto-fetch external JSON, loaded local cache fallback:", err);
+                } catch (e) {}
             }
         }
 
